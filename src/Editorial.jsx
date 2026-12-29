@@ -53,7 +53,7 @@ const SocialLinks = () => (
 export function EditorialHome() {
   usePageMeta(
     '盛兆威 · 个人网站',
-    '盛兆威 的个人网站，记录工作、项目、学习与一些长期思考。'
+    '盛兆威（shane wei）的个人网站。Craftsail 联合创始人，做企业级 AI Agent、MCP 工具链、企业知识库与安全评测，写 SEO/GEO、AI Agents、AI Infra、RAG、AIGC 五个方向的长期记录。'
   );
   useReveal();
 
@@ -78,14 +78,58 @@ export function EditorialHome() {
             </div>
             <div className="ed-bio">
               <h1 id="about-title">关于</h1>
-              <p>你好，我是 盛兆威。欢迎来到我在互联网上的一角。我会在这里记录工作、个人项目，以及正在学习的东西。</p>
-              <p>这里不追求高频更新，只保留那些经过实践、值得以后再看一遍的东西。</p>
+              <p>你好，我是盛兆威，英文名 shane wei，住在北京。白天我是一名 AI Agent 开发工程师，做企业级 Agent、MCP 工具链、企业知识库与安全评测，这些系统都是我从 0 到 1 一点点搭起来的。做得越久我越确信一件事：Agent 技术本身是容易的，难的是企业落地，难在系统集成、部门协调、数据清洗、边界划定、准确率、评测和安全，而这些恰恰是我每天真正在解决的问题。</p>
+              <p>工作之外，我是 Craftsail 的 co-founder（联合创始人）。Craftsail 的 Radar 在别人之前发现爆款帖子：它把帖子和作者自己平时的中位数比，找出远高于作者日常水平的异常爆款，再帮你用自己的 AI 写出自己的版本。我还在做 learnagentai.top，把约一百万行的 DeepSeek Harness 源码图解成一包可以撕开的卡片，5 章 15 课，让学源码这件事有个能走进去的入口。</p>
+              <p>我关注的方向写在 X 简介里：SEO|GEO、AI Agents、AI Infra、RAG、AIGC。这个博客就是这五个方向的长期记录，不追求高频更新，只保留那些经过实践、值得以后再看一遍的东西。写下来的都是我亲自做过、踩过、验证过的判断，如果你也在做 Agent、做内容或者做产品，希望这里能给你省一点弯路。</p>
+              <p>开源也是我生活的一部分。截至 2026 年 12 月 29 日，我在上游项目里合并了 84 个 PR，包括 WeKnora 28 个、AgentScope 12 个、ag2 10 个、magpie 10 个、CubeSandbox 9 个等。给别人的项目修 bug、补测试、改文档，是我保持手感和理解真实工程约束的方式。</p>
             </div>
+          </section>
+
+          <section className="ed-section ed-reveal" id="projects">
+            <h2>正在做</h2>
+            <ul className="ed-list ed-notes">
+              <li>
+                <span>Craftsail</span>
+                <span className="ed-note-description">在别人之前发现爆款帖子。Radar 按作者自己的中位数找异常爆款，备好每日草稿并学你的写作风格，数据留在本地，写作跑你自己的 AI。<a href="https://craftsail.com/" target="_blank" rel="noopener noreferrer">craftsail.com</a>，站内 handbook 有 Growth 13 篇、SEO 9 篇中文文章。为什么看倍数不看大号，我写在<Link to="/posts/craftsail-radar-breakout-posts">这篇文章</Link>里。</span>
+              </li>
+              <li>
+                <span>图解 DSH</span>
+                <span className="ed-note-description">把约一百万行的 DeepSeek Harness 源码做成一包卡片，5 章 15 课，首页撕开是五张卡加机制对比，还有约 680 行的迷你复刻对真实 Cordis 的 2693 行，14 组测试逐行对上。<a href="https://www.learnagentai.top/" target="_blank" rel="noopener noreferrer">learnagentai.top</a>，做法写在<Link to="/posts/learnagentai-dsh-harness">这篇文章</Link>里。</span>
+              </li>
+              <li>
+                <span>Canvasphere</span>
+                <span className="ed-note-description">AIGC 画布，把生成图片、生成视频这些能力放进一块可以自由编排的画布里，是我对 AIGC 产品形态的一次长期实验。<a href="https://canvasphere-three.vercel.app" target="_blank" rel="noopener noreferrer">canvasphere-three.vercel.app</a></span>
+              </li>
+              <li>
+                <span>MeowDot</span>
+                <span className="ed-note-description">我的云端个人 Agent 实验，探索一个常开的、属于自己的智能体应该长什么样、住在哪里。<a href="https://meowdot.learnagentai.top" target="_blank" rel="noopener noreferrer">meowdot.learnagentai.top</a></span>
+              </li>
+              <li>
+                <span>开源贡献</span>
+                <span className="ed-note-description">截至 2026 年 12 月 29 日，上游合并 84 个 PR，WeKnora 28 个、AgentScope 12 个、ag2 10 个、magpie 10 个、CubeSandbox 9 个等，修 bug、补测试、改文档都在<a href="https://github.com/shengzhaowei" target="_blank" rel="noopener noreferrer">我的 GitHub</a>上。</span>
+              </li>
+            </ul>
           </section>
 
           <section className="ed-section ed-reveal" id="posts">
             <h2>文章</h2>
             <ul className="ed-list ed-posts">
+              <li>
+                <Link to="/posts/craftsail-radar-breakout-posts">在别人之前发现爆款帖子：为什么要看倍数，不看大号</Link>
+                <time dateTime="2026-12-29">2026.12.29</time>
+              </li>
+              <li>
+                <Link to="/posts/seo-to-geo-cited-by-ai">从 SEO 到 GEO：内容怎么同时被搜索引擎和 AI 引用</Link>
+                <time dateTime="2026-12-29">2026.12.29</time>
+              </li>
+              <li>
+                <Link to="/posts/enterprise-agent-permissions">讲透企业级 Agent 权限落地：从提示词防越权，到数据库引擎硬锁死</Link>
+                <time dateTime="2026-12-29">2026.12.29</time>
+              </li>
+              <li>
+                <Link to="/posts/learnagentai-dsh-harness">把一百万行源码做成一包卡片：图解 DSH 与 learnagentai 的做法</Link>
+                <time dateTime="2026-12-29">2026.12.29</time>
+              </li>
               <li>
                 <Link to={POST_BGE_MILVUS_MEMORY_PATH}>给 Agent 装上长期记忆：bge-m3 向量加 Milvus，跑一遍就明白</Link>
                 <time dateTime="2026-11-20">2026.11.20</time>
@@ -129,23 +173,62 @@ export function EditorialHome() {
             </ul>
           </section>
 
+          <section className="ed-section ed-reveal" id="focus">
+            <h2>关注领域</h2>
+            <ul className="ed-list ed-notes">
+              <li>
+                <span>SEO / GEO</span>
+                <span className="ed-note-description">内容怎么同时被搜索引擎找到、被 AI 引用。我在这里写可被引用的内容长什么样，起点是<Link to="/posts/seo-to-geo-cited-by-ai">从 SEO 到 GEO</Link>。</span>
+              </li>
+              <li>
+                <span>AI Agents</span>
+                <span className="ed-note-description">企业级 Agent 怎么真正落地。我在这里写权限、评测、记忆和多智能体，起点是<Link to="/posts/enterprise-agent-permissions">企业级 Agent 权限落地</Link>。</span>
+              </li>
+              <li>
+                <span>AI Infra</span>
+                <span className="ed-note-description">智能体运行框架（Harness）到底管什么。我在这里拆 DSH、Pi、Codex、Claude Code、LangChain 的机制，起点是<Link to="/posts/learnagentai-dsh-harness">图解 DSH</Link>。</span>
+              </li>
+              <li>
+                <span>RAG</span>
+                <span className="ed-note-description">检索增强生成和企业知识库怎么做才可信。我在这里写长期记忆、向量检索和知识库的工程细节。</span>
+              </li>
+              <li>
+                <span>AIGC</span>
+                <span className="ed-note-description">生成式内容的产品形态。我在这里写 Canvasphere 的画布实验，以及内容生产被 AI 改写之后的新玩法。</span>
+              </li>
+            </ul>
+          </section>
+
           <section className="ed-section ed-reveal" id="now">
             <h2>近况</h2>
             <ul className="ed-list ed-notes">
               <li>
                 <span>正在做</span>
-                <span className="ed-note-description">把这个网站变成一个经得起反复阅读的个人档案。</span>
+                <span className="ed-note-description">Craftsail 的 Radar，免费预览中，macOS 和 Windows 都能用，把「在别人之前发现爆款帖子」做成每天打开就能用的工具。</span>
               </li>
               <li>
                 <span>正在写</span>
-                <span className="ed-note-description">记录项目背后的决策，而不只是最后的结果。</span>
+                <span className="ed-note-description">把这个博客按 SEO/GEO、AI Agents、AI Infra、RAG、AIGC 五个方向补齐，每个方向都写成一串互相链接的长青文章。</span>
+              </li>
+              <li>
+                <span>正在学</span>
+                <span className="ed-note-description">拆 DeepSeek Harness 的源码，图解成 learnagentai.top 上的卡片和课程，学一个机制就写下来一个机制。</span>
+              </li>
+              <li>
+                <span>正在贡献</span>
+                <span className="ed-note-description">持续给上游开源项目提 PR，截至 2026 年 12 月 29 日合并 84 个，修的都是自己用的时候真正撞上的问题。</span>
+              </li>
+              <li>
+                <span>正在想</span>
+                <span className="ed-note-description">当 AI 成为读者和作者之间的中间层，个人站点和个人品牌要怎么重新设计，才能既被找到又被引用。</span>
               </li>
             </ul>
           </section>
 
           <section className="ed-section ed-reveal" id="more">
             <h2>更多</h2>
-            <p>工作、爱好，以及介于两者之间的日常。这里会慢慢留下我的项目、阅读和好奇心，也会保留一些暂时没有答案的问题。</p>
+            <p>工作、项目、开源和写作，是我现在生活的四条线，它们彼此喂养：企业里落地的经验变成博客文章，博客文章沉淀成 Craftsail handbook 和 learnagentai 的课程，开源贡献让我始终摸着真实工程的约束，写作又逼我把模糊的经验说清楚。这个站会慢慢留下这些过程，也会保留一些暂时没有答案的问题。</p>
+            <p>找到我的方式很简单：在 <a href="https://x.com/szw666888" target="_blank" rel="noopener noreferrer">X 上是 @szw666888</a>，简介里写着 Craftsail 和五个关注方向；在 <a href="https://github.com/shengzhaowei" target="_blank" rel="noopener noreferrer">GitHub 上是 shengzhaowei</a>，开源贡献都在那里；产品在 <a href="https://craftsail.com/" target="_blank" rel="noopener noreferrer">craftsail.com</a>，课程在 <a href="https://www.learnagentai.top/" target="_blank" rel="noopener noreferrer">learnagentai.top</a>。如果你也在做 Agent、做内容或者做产品，欢迎来聊聊你正在撞的那堵墙。</p>
           </section>
         </main>
 
