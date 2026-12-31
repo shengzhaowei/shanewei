@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>方案一 上下文 · shane wei</title><meta name="theme-color" content="#1d14d2">
+<style>
+/*FONTS*/
+:root{--blue:#1d14d2;--deep:#120b96;--ink:#f3f1ff;--soft:#b9b4ff;--hot:#ffb057;--pad:clamp(1.25rem,4.4vw,4.5rem)}
+*{box-sizing:border-box;margin:0}
+html{background:var(--blue);color:var(--ink);scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:"Noto Sans SC P","PingFang SC",sans-serif;font-size:1.0625rem;line-height:1.75;font-weight:400;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:3px solid var(--hot);outline-offset:4px}
+::selection{background:var(--hot);color:var(--deep)}
+header{position:fixed;z-index:5;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:1.4rem var(--pad);background:linear-gradient(var(--blue),transparent)}
+header .n{font-family:"Archivo P";font-stretch:125%;font-weight:800;font-size:1.05rem}
+header nav{display:flex;gap:1.7rem;font-size:.95rem;font-weight:500}
+header nav a:hover{color:var(--hot)}
+main{position:relative;z-index:2;pointer-events:none}
+main a,main button{pointer-events:auto}
+section{min-height:150vh;padding:0 var(--pad);display:flex;flex-direction:column;justify-content:center}
+#hero{min-height:135vh;justify-content:flex-start}
+#hero .in{height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:clamp(2rem,6vh,4.5rem)}
+h1,h2{font-weight:900;line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(2.9rem,6.3vw,7rem)}
+h2{font-size:clamp(2rem,3.7vw,4rem);max-width:none}
+.w{max-width:33rem}
+.lead{margin-top:1.4rem;max-width:30rem;font-size:1.125rem}
+section .d{margin:1.3rem 0 1.8rem;color:var(--soft);max-width:30rem}
+ul{list-style:none;padding:0}
+.posts li{border-top:1px solid #ffffff38}
+.posts li:last-child{border-bottom:1px solid #ffffff38}
+.posts a{display:flex;justify-content:space-between;gap:1.5rem;padding:.72rem 0;font-weight:500;line-height:1.5;transition:color .2s,padding .35s cubic-bezier(.2,.8,.2,1)}
+.posts a span:last-child{flex:none;font-family:"Archivo P";font-weight:400;color:var(--soft);font-size:.9rem;font-variant-numeric:tabular-nums}
+.posts a:hover,.posts a:focus-visible{color:var(--hot);padding-left:.8rem}
+.big{font-family:"Archivo P";font-stretch:62%;font-weight:800;font-size:clamp(6rem,17vw,16rem);line-height:.8;letter-spacing:-.02em}
+.prs{columns:2;column-gap:2rem;margin-top:1.6rem}
+.prs li{break-inside:avoid}
+.prs a{display:flex;justify-content:space-between;padding:.4rem 0;border-bottom:1px solid #ffffff30;font-weight:500}
+.prs a:hover{color:var(--hot)}
+.prs b{font-family:"Archivo P";font-weight:700}
+.go{display:flex;flex-wrap:wrap;gap:.6rem 2rem;margin-top:2rem;font-size:1.25rem;font-weight:700}
+.go a{border-bottom:3px solid var(--hot);padding-bottom:.15rem}
+.go a:hover{color:var(--hot)}
+#wall{min-height:120vh;text-align:center;align-items:center;justify-content:flex-end;padding-bottom:9vh}
+#wall h2{max-width:none}
+#hit{position:absolute;left:0;right:0;bottom:46vh;height:48vh;background:none;border:0;cursor:crosshair;color:transparent}
+#wall{position:relative}
+#wall .go{justify-content:center}
+@media (max-width:820px){
+  header nav{gap:1rem;font-size:.86rem}
+  section{min-height:140vh;justify-content:flex-end;padding-bottom:14vh}
+  section:not(#hero):not(#wall){padding-top:52vh}
+  .posts a span:last-child{display:none}
+  #hero .in{padding-bottom:2.2rem}
+}
+</style></head><body>
+<canvas id="c" aria-hidden="true"></canvas>
+<header><a class="n" href="#hero">shane wei</a><nav aria-label="主导航"><a href="#agent">专栏</a><a href="#books">手册</a><a href="#pr">开源</a><a href="#wall">聊聊</a></nav></header>
+<main>
+<section id="hero"><div class="in"><h1>Agent<br>本身不难，<br>难的是落地。</h1><p class="lead">我是 Shane Wei，做企业级 AI Agent。这张脸由我 20 篇长文里的字排成，凑近就能读到。</p></div></section>
+<section id="about"><div class="w"><h2>脏数据、权限、<br>准确率、安全</h2><p class="d" style="color:inherit">白天在企业一线做 Agent、MCP 工具链、知识库和评测系统，每天干的就是把这些麻烦事一点点啃下来。工作之外，我是 Craftsail 联合创始人，也是 learnagentai.top 的作者。</p></div></section>
+<div id="dirs"></div>
+<section id="books"><div class="w"><h2>两本能从头<br>读到尾的书</h2><p class="d">短文章解决一个问题，书解决一条线。</p><ul class="posts"><li><a href="https://shengzhaowei.me/craftsail-book"><span>CraftSail 出海运营手册</span><span>32 篇</span></a></li><li><a href="https://shengzhaowei.me/books/claude-code"><span>Claude Code 源码精读</span><span>12 章</span></a></li></ul></div></section>
+<section id="pr"><div class="w"><div class="big">87</div><h2 style="font-size:clamp(1.6rem,2.6vw,2.4rem);margin-top:1.2rem">个 PR 合进了上游，跨 10 个开源项目</h2><ul class="prs" id="prs"></ul></div></section>
+<section id="x"><div class="w"><h2>先在 X 上跑一轮，<br>站得住的写成长文</h2><p class="d">浏览最高的一条是拆英伟达开源的 NOCA。</p><ul class="posts" id="xs"></ul></div></section>
+<section id="wall"><button id="hit">点击砸墙</button><h2>你眼下在撞哪堵墙？</h2><p class="lead">点一下墙，砸开它。然后来找我聊。</p><div class="go"><a href="https://x.com/szw666888">X @szw666888</a><a href="https://github.com/shengzhaowei">GitHub</a><a href="https://craftsail.com/">Craftsail</a><a href="https://www.learnagentai.top/">learnagentai</a></div></section>
+</main>
+<!--JS--></body></html>
