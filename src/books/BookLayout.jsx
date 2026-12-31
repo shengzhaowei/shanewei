@@ -105,11 +105,11 @@ export const BookTopBar = ({ crumb, immersive, onToggleImmersive }) => (
         href="https://github.com/shengzhaowei"
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="访问盛兆威的 GitHub"
+        aria-label="访问shane wei的 GitHub"
       >
         <span className="bk-author-avatar">盛</span>
         <span className="bk-author-text">
-          <span className="bk-author-name">盛兆威</span>
+          <span className="bk-author-name">shane wei</span>
           <span className="bk-author-bio">记录工作、项目与学习</span>
         </span>
       </a>

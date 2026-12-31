@@ -191,8 +191,8 @@ const SocialLinks = () => (
 
 export function EditorialHome() {
   usePageMeta(
-    '盛兆威 · 个人网站',
-    '盛兆威（shane wei，X 账号 @szw666888）的个人网站。Craftsail 联合创始人，做企业级 AI Agent、MCP 工具链、企业知识库与安全评测，写 SEO/GEO、AI Agents、AI Infra、RAG、AIGC 五个方向的长期记录，收录他在 X 上的热门帖子中文摘要。'
+    'shane wei · 个人网站',
+    'shane wei（X 账号 @szw666888）的个人网站。Craftsail 联合创始人，做企业级 AI Agent、MCP 工具链、企业知识库与安全评测，写 SEO/GEO、AI Agents、AI Infra、RAG、AIGC 五个方向的长期记录，收录他在 X 上的热门帖子中文摘要。'
   );
   useReveal();
 
@@ -208,7 +208,7 @@ export function EditorialHome() {
               <img
                 className="ed-portrait"
                 src={`${process.env.PUBLIC_URL}/mascot.png`}
-                alt="盛兆威 的手绘猫咪插画，一只头顶灯泡的猫"
+                alt="shane wei 的手绘猫咪插画，一只头顶灯泡的猫"
                 width="680"
                 height="680"
                 decoding="async"
@@ -217,7 +217,7 @@ export function EditorialHome() {
             </div>
             <div className="ed-bio">
               <h1 id="about-title">关于</h1>
-              <p>你好，我是盛兆威，英文名 shane wei，住在北京。白天我是一名 AI Agent 开发工程师，做企业级 Agent、MCP 工具链、企业知识库与安全评测，这些系统都是我从 0 到 1 一点点搭起来的。做得越久我越确信一件事：Agent 技术本身是容易的，难的是企业落地，难在系统集成、部门协调、数据清洗、边界划定、准确率、评测和安全，而这些恰恰是我每天真正在解决的问题。</p>
+              <p>你好，我是 shane wei，住在北京。白天我是一名 AI Agent 开发工程师，做企业级 Agent、MCP 工具链、企业知识库与安全评测，这些系统都是我从 0 到 1 一点点搭起来的。做得越久我越确信一件事：Agent 技术本身是容易的，难的是企业落地，难在系统集成、部门协调、数据清洗、边界划定、准确率、评测和安全，而这些恰恰是我每天真正在解决的问题。</p>
               <p>工作之外，我是 Craftsail 的 co-founder（联合创始人）。Craftsail 的 Radar 在别人之前发现爆款帖子：它把帖子和作者自己平时的中位数比，找出远高于作者日常水平的异常爆款，再帮你用自己的 AI 写出自己的版本。我还在做 learnagentai.top，把约一百万行的 DeepSeek Harness 源码图解成一包可以撕开的卡片，5 章 15 课，让学源码这件事有个能走进去的入口。</p>
               <p>我关注的方向写在 X 简介里：SEO|GEO、AI Agents、AI Infra、RAG、AIGC。这个博客就是这五个方向的长期记录，不追求高频更新，只保留那些经过实践、值得以后再看一遍的东西。写下来的都是我亲自做过、踩过、验证过的判断，如果你也在做 Agent、做内容或者做产品，希望这里能给你省一点弯路。</p>
               <p>开源也是我生活的一部分。截至 2026 年 12 月 31 日，我在上游项目里合并了 87 个 PR，包括 WeKnora 28 个、AgentScope 13 个、ag2 10 个、magpie 10 个、CubeSandbox 9 个等。给别人的项目修 bug、补测试、改文档，是我保持手感和理解真实工程约束的方式。</p>
@@ -309,7 +309,7 @@ export function EditorialHome() {
           <section className="ed-section ed-reveal" id="x-posts">
             <h2>在 X 上写什么</h2>
             <p className="ed-x-intro">
-              X 是海外最大的公开讨论平台，国内读者可以把它理解成一个全球版的微博。我是盛兆威（shane wei），在 X 上的账号是{' '}
+              X 是海外最大的公开讨论平台，国内读者可以把它理解成一个全球版的微博。我是 shane wei，在 X 上的账号是{' '}
               <a href={X_PROFILE_URL} target="_blank" rel="noopener noreferrer">@szw666888</a>
               ，蓝标认证，住在北京，是 Craftsail 联合创始人。简介写的是「Co-founder of Craftsail: find breakout posts before everyone else」，中文意思是做 Craftsail，在别人之前发现爆款帖子；关注方向是 SEO/GEO、AI Agents、AI Infra、RAG、AIGC。截至 2026 年 12 月 29 日，粉丝 3,643、关注 1,879，账号链接 craftsail.com。
             </p>
@@ -506,7 +506,7 @@ export function EditorialHome() {
           </section>
         </main>
 
-        <Footer note="© 2026 盛兆威" href="#ed-main" label="回到顶部 ↑" />
+        <Footer note="© 2026 shane wei" href="#ed-main" label="回到顶部 ↑" />
       </div>
       <BackToTop />
     </div>

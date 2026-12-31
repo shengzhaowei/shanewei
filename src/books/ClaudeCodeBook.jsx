@@ -122,7 +122,7 @@ export function ClaudeCodeBookHome() {
       </section>
 
       <footer className="bk-home-footer">
-        <p>© 2026 盛兆威</p>
+        <p>© 2026 shane wei</p>
         <Link to="/">返回首页 →</Link>
       </footer>
     </div>
@@ -171,7 +171,7 @@ export function ClaudeCodeBookChapter() {
           <BookPrevNext currentId={chapter.id} />
           <footer className="bk-chapter-footer">
             <Link to={bookHomeUrl}>← 返回电子书首页</Link>
-            <Link to="/">盛兆威 · 首页 →</Link>
+            <Link to="/">shane wei · 首页 →</Link>
           </footer>
         </main>
         <BookRightOutline outline={chapter.outline} />

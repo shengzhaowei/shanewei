@@ -19,7 +19,7 @@ const REFERENCES = [
   },
   {
     href: 'https://github.com/shengzhaowei',
-    label: '盛兆威在 GitHub 上',
+    label: 'shane wei在 GitHub 上',
     note: '我的开源贡献都在这里，截至 2026 年 12 月 29 日上游合并 84 个 PR',
   },
   {

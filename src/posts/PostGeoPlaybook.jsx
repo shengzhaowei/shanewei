@@ -74,7 +74,7 @@ export function PostGeoPlaybook() {
       <p>这两个动作的共同点是：一次写好，长期生效。标题和描述要认真写，它们同时服务搜索结果、分享预览和 AI 摘要，一句话的功夫，三处受益。</p>
 
       <Heading id="jsonld-sameas">Person 结构化数据与 sameAs</Heading>
-      <p>结构化数据是写给机器看的自我介绍。本站在首页放了一段 Person 类型的 JSON-LD，就是一段带标记的数据，声明：这个站的作者叫盛兆威，英文名 shane wei，职业是 AI Agent 开发工程师，关注 SEO、GEO、AI Agents、AI Infra、RAG、AIGC。机器读了这段，就不用从正文里猜作者是谁。</p>
+      <p>结构化数据是写给机器看的自我介绍。本站在首页放了一段 Person 类型的 JSON-LD，就是一段带标记的数据，声明：这个站的作者叫 shane wei，职业是 AI Agent 开发工程师，关注 SEO、GEO、AI Agents、AI Infra、RAG、AIGC。机器读了这段，就不用从正文里猜作者是谁。</p>
       <p>其中最关键的字段叫 sameAs，意思是「同一个人还在这些地方」。本站的 sameAs 串了四个地址：X 账号、GitHub、Craftsail 官网、learnagentai 课程站。这串链接把散落在各平台的我，缝合成同一个作者实体。AI 判断一个说法可不可信时，会看作者在多个地方的一致性，sameAs 就是主动把这份一致性递到它面前。</p>
       <ul>
         <li><strong>身份字段写全。</strong>姓名、别名、职业、所在地、关注领域，机器能直接用。</li>

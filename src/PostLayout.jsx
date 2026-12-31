@@ -273,7 +273,7 @@ export const SiteHeader = ({ current, postsHref }) => {
 
   return (
     <header className={`ed-header${scrolled ? ' is-scrolled' : ''}`}>
-      <Link className="ed-site-name" to="/">盛兆威</Link>
+      <Link className="ed-site-name" to="/">shane wei</Link>
       <div className="ed-header-side">
         <nav className="ed-nav" aria-label="主导航">
           <Link to="/" aria-current={current === 'about' ? 'page' : undefined}>关于</Link>
@@ -514,7 +514,7 @@ export function PostLayout({
   current = 'posts',
   children,
 }) {
-  usePageMeta(`${title} | 盛兆威`, metaDescription);
+  usePageMeta(`${title} | shane wei`, metaDescription);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -649,7 +649,7 @@ export function PostLayout({
           </article>
         </main>
 
-        <Footer note="© 2026 盛兆威" href="/" label="返回首页 →" />
+        <Footer note="© 2026 shane wei" href="/" label="返回首页 →" />
       </div>
       <BackToTop />
       {lightbox && (
