@@ -122,7 +122,7 @@ export function PostMultiAgent() {
       date="2026 年 11 月 15 日"
       readingTime="约 12 分钟"
       metaDescription="多智能体不是多开几个 Agent：先手撕 150 行代码看透派生、上下文隔离与汇总，再横向拆解 LangGraph、CrewAI、AutoGen、MetaGPT、OpenAI Agents SDK 与 Google ADK 的设计取舍与选型边界。"
-      link={{ href: 'https://github.com/shengzhaowei/MyBlog', label: '本文代码与配图所在的仓库' }}
+      link={{ href: 'https://github.com/shengzhaowei/shanewei', label: '本文代码与配图所在的仓库' }}
       toc={TOC_ITEMS}
       references={REFERENCES}
       appendixSections={APPENDIX}

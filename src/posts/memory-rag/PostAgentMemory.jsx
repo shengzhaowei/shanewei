@@ -128,7 +128,7 @@ export function PostAgentMemory() {
       date="2026 年 11 月 17 日"
       readingTime="约 9 分钟"
       metaDescription="关掉终端再打开，Agent 就不认识你了。用 360 行代码手写一个最小记忆系统，再对照 Claude Code、Codex、LangGraph、Google ADK、CrewAI 五家 harness 与 Hermes，讲清跨会话记忆的设计与三个真踩过的工程坑。"
-      link={{ href: 'https://github.com/shengzhaowei/MyBlog', label: '本站代码' }}
+      link={{ href: 'https://github.com/shengzhaowei/shanewei', label: '本站代码' }}
       toc={TOC_ITEMS}
       references={REFERENCES}
       appendixSections={APPENDIX}

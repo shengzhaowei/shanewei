@@ -1,6 +1,6 @@
-# MyBlog
+# shanewei
 
-shengzhaowei 的个人主页 / 博客，基于 React + Tailwind CSS 构建。
+shane wei 的个人主页 / 博客，基于 React + Tailwind CSS 构建。
 
 ## 本地运行
 

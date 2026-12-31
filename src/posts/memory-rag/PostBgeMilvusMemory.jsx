@@ -143,7 +143,7 @@ export function PostBgeMilvusMemory() {
       date="2026 年 11 月 20 日"
       readingTime="约 9 分钟"
       metaDescription="bge-m3 把句子变成 1024 维向量，Milvus 按余弦相似度查回最相关的记忆，再手写一个 MilvusStore 接进 LangGraph。附完整 demo 与验证清单。"
-      link={{ href: 'https://github.com/shengzhaowei/MyBlog', label: '本站代码' }}
+      link={{ href: 'https://github.com/shengzhaowei/shanewei', label: '本站代码' }}
       toc={TOC_ITEMS}
       references={REFERENCES}
       appendixSections={APPENDIX}

@@ -154,7 +154,7 @@ export function PostLangchainMemory() {
       date="2026 年 11 月 19 日"
       readingTime="约 7 分钟"
       metaDescription="新版 LangChain / LangGraph 的长期记忆和短期记忆到底怎么落代码？用 46 行 DeepSeek 示例拆清 checkpointer 与 store 的分工、先查后写、按 user_id 隔离，以及三个常见工程坑。"
-      link={{ href: 'https://github.com/shengzhaowei/MyBlog', label: '本站代码' }}
+      link={{ href: 'https://github.com/shengzhaowei/shanewei', label: '本站代码' }}
       toc={TOC_ITEMS}
       references={REFERENCES}
       appendixSections={APPENDIX}
