@@ -218,8 +218,8 @@ export function EditorialHome() {
             <div className="ed-bio">
               <h1 id="about-title">关于</h1>
               <p>你好，我是 shane wei，住在北京。白天我是一名 AI Agent 开发工程师，做企业级 Agent、MCP 工具链、企业知识库与安全评测，这些系统都是我从 0 到 1 一点点搭起来的。做得越久我越确信一件事：Agent 技术本身是容易的，难的是企业落地，难在系统集成、部门协调、数据清洗、边界划定、准确率、评测和安全，而这些恰恰是我每天真正在解决的问题。</p>
-              <p>工作之外，我是 Craftsail 的 co-founder（联合创始人）。Craftsail 的 Radar 在别人之前发现爆款帖子：它把帖子和作者自己平时的中位数比，找出远高于作者日常水平的异常爆款，再帮你用自己的 AI 写出自己的版本。我还在做 learnagentai.top，把约一百万行的 DeepSeek Harness 源码图解成一包可以撕开的卡片，5 章 15 课，让学源码这件事有个能走进去的入口。</p>
-              <p>我关注的方向写在 X 简介里：SEO|GEO、AI Agents、AI Infra、RAG、AIGC。这个博客就是这五个方向的长期记录，不追求高频更新，只保留那些经过实践、值得以后再看一遍的东西。写下来的都是我亲自做过、踩过、验证过的判断，如果你也在做 Agent、做内容或者做产品，希望这里能给你省一点弯路。</p>
+              <p>工作之外，我是 Craftsail 的 co-founder（联合创始人）。Craftsail 的 <a href="https://craftsail.com/zh-cn/radar/" target="_blank" rel="noopener noreferrer">Radar</a> 在别人之前发现爆款帖子：它把帖子和作者自己平时的中位数比，找出远高于作者日常水平的异常爆款，再帮你用自己的 AI 写出自己的版本。我还在做 learnagentai.top，把约一百万行的 DeepSeek Harness 源码图解成一包可以撕开的卡片，5 章 15 课，让学源码这件事有个能走进去的入口。</p>
+              <p>我关注的方向写在 <a href="https://x.com/szw666888" target="_blank" rel="noopener noreferrer">X（@szw666888）</a> 简介里：SEO|GEO、AI Agents、AI Infra、RAG、AIGC。这个博客就是这五个方向的长期记录，不追求高频更新，只保留那些经过实践、值得以后再看一遍的东西。写下来的都是我亲自做过、踩过、验证过的判断，如果你也在做 Agent、做内容或者做产品，希望这里能给你省一点弯路。</p>
               <p>开源也是我生活的一部分。截至 2026 年 12 月 31 日，我在上游项目里合并了 87 个 PR，包括 WeKnora 28 个、AgentScope 13 个、ag2 10 个、magpie 10 个、CubeSandbox 9 个等。给别人的项目修 bug、补测试、改文档，是我保持手感和理解真实工程约束的方式。</p>
             </div>
           </section>
@@ -229,7 +229,7 @@ export function EditorialHome() {
             <ul className="ed-list ed-notes">
               <li>
                 <span>Craftsail</span>
-                <span className="ed-note-description">在别人之前发现爆款帖子。Radar 按作者自己的中位数找异常爆款，备好每日草稿并学你的写作风格，数据留在本地，写作跑你自己的 AI。<a href="https://craftsail.com/" target="_blank" rel="noopener noreferrer">craftsail.com</a>，站内 handbook 有 Growth 13 篇、SEO 9 篇中文文章。为什么看倍数不看大号，我写在<Link to="/posts/craftsail-radar-breakout-posts">这篇文章</Link>里。</span>
+                <span className="ed-note-description">在别人之前发现爆款帖子。Radar 按作者自己的中位数找异常爆款，备好每日草稿并学你的写作风格，数据留在本地，写作跑你自己的 AI。<a href="https://craftsail.com/zh-cn/radar/" target="_blank" rel="noopener noreferrer">craftsail.com/zh-cn/radar</a>，站内 handbook 有 Growth 13 篇、SEO 9 篇中文文章。为什么看倍数不看大号，我写在<Link to="/posts/craftsail-radar-breakout-posts">这篇文章</Link>里。</span>
               </li>
               <li>
                 <span>图解 DSH</span>
