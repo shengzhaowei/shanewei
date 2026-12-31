@@ -2,7 +2,31 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://shengzhaowei.me/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://shengzhaowei.me/posts/canvasphere-canvas-retrospective</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://shengzhaowei.me/posts/mcp-tool-security</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://shengzhaowei.me/posts/five-harness-comparison</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://shengzhaowei.me/posts/enterprise-kb-document-cleaning</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://shengzhaowei.me/posts/citable-knowledge-answers</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://shengzhaowei.me/posts/personal-site-geo-playbook</loc>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://shengzhaowei.me/posts/craftsail-radar-breakout-posts</loc>

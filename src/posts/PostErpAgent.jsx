@@ -166,6 +166,7 @@ export function PostErpAgent() {
 
       <Heading id="permission">权限与安全，在数据层强制执行</Heading>
       <p>权限的第一原则是别写在提示词里。在提示词里写只能看自己的数据，模型可能遵守也可能不遵守，等于没写。权限必须在数据层强制执行。</p>
+      <p>这条原则展开讲，就是<a href="/posts/enterprise-agent-permissions">企业级 Agent 权限落地</a>那篇的全部内容：身份源、行级过滤、工具审计，ERP 场景正好是它的一个实例。</p>
       <ul>
         <li><strong>行级权限。</strong>车间只能看到自己车间的数据，辅助部门看全公司。这个过滤发生在数据库层，由行级安全策略执行，与模型无关。</li>
         <li><strong>只读账号。</strong>查询账号只有读权限，SQL 只允许 SELECT，写操作在白名单和黑名单两道关口就被拦下。</li>

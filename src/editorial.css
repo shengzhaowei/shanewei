@@ -375,6 +375,96 @@
   color: var(--ed-muted);
 }
 
+.ed-oss-intro {
+  color: var(--ed-muted);
+  margin-bottom: 1.25rem;
+}
+
+.ed-oss-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+}
+
+@media (min-width: 640px) {
+  .ed-oss-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.ed-oss-card {
+  display: flex;
+  gap: 0.85rem;
+  min-width: 0;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--ed-rule);
+  border-radius: 10px;
+  background: var(--ed-bg);
+  transition: background-color 0.18s ease;
+}
+
+.ed-oss-card:hover {
+  background: var(--ed-soft);
+}
+
+.ed-oss-icon {
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.ed-oss-body {
+  min-width: 0;
+}
+
+.ed-oss-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  font-weight: 600;
+}
+
+.ed-oss-repo {
+  color: var(--ed-faint);
+  font-size: 0.78rem;
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+
+.ed-oss-description {
+  color: var(--ed-muted);
+  font-size: 0.92rem;
+  line-height: 1.6;
+  margin-top: 0.25rem;
+}
+
+.ed-oss-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  align-items: baseline;
+  color: var(--ed-muted);
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+  margin-top: 0.45rem;
+}
+
+.ed-oss-meta a {
+  color: var(--ed-accent);
+  font-weight: 600;
+}
+
+.ed-oss-note {
+  color: var(--ed-faint);
+  font-size: 0.78rem;
+}
+
 .ed-footer {
   margin-top: auto;
   padding: 5.5rem 0 2.25rem;

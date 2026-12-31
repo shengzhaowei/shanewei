@@ -23,6 +23,32 @@ export const POST_AGENT_MEMORY_PATH = '/posts/agent-memory-implementation';
 export const POST_LANGCHAIN_MEMORY_PATH = '/posts/langchain-long-short-term-memory';
 export const POST_BGE_MILVUS_MEMORY_PATH = '/posts/bge-m3-milvus-long-term-memory';
 
+// 开源贡献数据，2026-12-31 现查 GitHub。merged 为上游已合并 PR 数
+// （google/adk-python 经 Copybara 合入，GitHub 上显示为已关闭，故单独标注），
+// stars 为当日 star 数。按 merged 降序、merged 相同按 stars 降序。
+const OPEN_SOURCE_PROJECTS = [
+  { repo: 'Tencent/WeKnora', name: 'WeKnora', description: '腾讯开源的大模型知识平台，把原始文档变成可查询的 RAG、推理 Agent 与自维护 Wiki。', stars: 40315, merged: 28 },
+  { repo: 'agentscope-ai/agentscope', name: 'AgentScope', description: '构建和运行看得见、读得懂、信得过的 Agent 的框架。', stars: 38170, merged: 13 },
+  { repo: 'ag2ai/ag2', name: 'AG2', description: 'AG2（原 AutoGen），开源的 AgentOS 多智能体框架。', stars: 5160, merged: 10 },
+  { repo: 'magpie-community/plugins', name: 'magpie plugins', description: 'magpie 维护者照看的插件集合，插件也可以留在自己的仓库打上 topic。', stars: 575, merged: 10 },
+  { repo: 'TencentCloud/CubeSandbox', name: 'CubeSandbox', description: '给 AI Agent 的即时、并发、安全、轻量沙箱。', stars: 13787, merged: 9 },
+  { repo: 'morluto/rea', name: 'rea', description: '逆向一切，从应用行为一路到原生二进制。', stars: 517299, merged: 5 },
+  { repo: 'pgccc/live-compact', name: 'live-compact', description: 'DeepSeek Harness 生态的上下文实时压缩插件。', stars: 9, merged: 5 },
+  { repo: 'google/adk-python', name: 'adk-python', description: 'Google 开源的代码优先 Python 工具包，构建、评测与部署 AI Agent。', stars: 22899, merged: 3, mergedNote: 'Copybara 合入' },
+  { repo: 'datawhalechina/hello-agents', name: 'hello-agents', description: '《从零开始构建智能体》，智能体原理与实践教程。', stars: 91479, merged: 2 },
+  { repo: 'Tencent/BrowserSkill', name: 'BrowserSkill', description: '让 AI Agent 使用你真实的已登录浏览器，CLI 加扩展的浏览器自动化。', stars: 11291, merged: 2 },
+];
+
+const OPEN_SOURCE_MERGED_TOTAL = OPEN_SOURCE_PROJECTS.reduce(
+  (sum, project) => sum + project.merged,
+  0
+);
+
+const formatStars = (stars) =>
+  stars >= 1000
+    ? `${(stars / 1000).toFixed(1).replace(/\.0$/, '')}k`
+    : `${stars}`;
+
 const SocialLinks = () => (
   <div className="ed-socials" aria-label="社交链接">
     <a
@@ -81,7 +107,7 @@ export function EditorialHome() {
               <p>你好，我是盛兆威，英文名 shane wei，住在北京。白天我是一名 AI Agent 开发工程师，做企业级 Agent、MCP 工具链、企业知识库与安全评测，这些系统都是我从 0 到 1 一点点搭起来的。做得越久我越确信一件事：Agent 技术本身是容易的，难的是企业落地，难在系统集成、部门协调、数据清洗、边界划定、准确率、评测和安全，而这些恰恰是我每天真正在解决的问题。</p>
               <p>工作之外，我是 Craftsail 的 co-founder（联合创始人）。Craftsail 的 Radar 在别人之前发现爆款帖子：它把帖子和作者自己平时的中位数比，找出远高于作者日常水平的异常爆款，再帮你用自己的 AI 写出自己的版本。我还在做 learnagentai.top，把约一百万行的 DeepSeek Harness 源码图解成一包可以撕开的卡片，5 章 15 课，让学源码这件事有个能走进去的入口。</p>
               <p>我关注的方向写在 X 简介里：SEO|GEO、AI Agents、AI Infra、RAG、AIGC。这个博客就是这五个方向的长期记录，不追求高频更新，只保留那些经过实践、值得以后再看一遍的东西。写下来的都是我亲自做过、踩过、验证过的判断，如果你也在做 Agent、做内容或者做产品，希望这里能给你省一点弯路。</p>
-              <p>开源也是我生活的一部分。截至 2026 年 12 月 29 日，我在上游项目里合并了 84 个 PR，包括 WeKnora 28 个、AgentScope 12 个、ag2 10 个、magpie 10 个、CubeSandbox 9 个等。给别人的项目修 bug、补测试、改文档，是我保持手感和理解真实工程约束的方式。</p>
+              <p>开源也是我生活的一部分。截至 2026 年 12 月 31 日，我在上游项目里合并了 87 个 PR，包括 WeKnora 28 个、AgentScope 13 个、ag2 10 个、magpie 10 个、CubeSandbox 9 个等。给别人的项目修 bug、补测试、改文档，是我保持手感和理解真实工程约束的方式。</p>
             </div>
           </section>
 
@@ -106,14 +132,93 @@ export function EditorialHome() {
               </li>
               <li>
                 <span>开源贡献</span>
-                <span className="ed-note-description">截至 2026 年 12 月 29 日，上游合并 84 个 PR，WeKnora 28 个、AgentScope 12 个、ag2 10 个、magpie 10 个、CubeSandbox 9 个等，修 bug、补测试、改文档都在<a href="https://github.com/shengzhaowei" target="_blank" rel="noopener noreferrer">我的 GitHub</a>上。</span>
+                <span className="ed-note-description">截至 2026 年 12 月 31 日，上游合并 87 个 PR，WeKnora 28 个、AgentScope 13 个、ag2 10 个、magpie 10 个、CubeSandbox 9 个等，明细在下面的开源贡献栏目，修 bug、补测试、改文档都在<a href="https://github.com/shengzhaowei" target="_blank" rel="noopener noreferrer">我的 GitHub</a>上。</span>
               </li>
+            </ul>
+          </section>
+
+          <section className="ed-section ed-reveal" id="open-source">
+            <h2>开源贡献</h2>
+            <p className="ed-oss-intro">
+              截至 2026 年 12 月 31 日，我在上游开源项目里合并了 {OPEN_SOURCE_MERGED_TOTAL} 个 PR，覆盖 {OPEN_SOURCE_PROJECTS.length} 个项目，修 bug、补测试、改文档都有。给别人的项目提 PR，是我保持手感、理解真实工程约束的方式。star 数为当日数字，会随时间变化。
+            </p>
+            <ul className="ed-oss-grid">
+              {OPEN_SOURCE_PROJECTS.map((project) => {
+                const owner = project.repo.split('/')[0];
+                const mergedQuery = project.mergedNote
+                  ? 'is%3Apr+author%3Ashengzhaowei+is%3Aclosed'
+                  : 'is%3Apr+author%3Ashengzhaowei+is%3Amerged';
+                return (
+                  <li className="ed-oss-card" key={project.repo}>
+                    <img
+                      className="ed-oss-icon"
+                      src={`https://github.com/${owner}.png?size=96`}
+                      alt={`${project.name} 项目图标`}
+                      width="40"
+                      height="40"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <div className="ed-oss-body">
+                      <p className="ed-oss-name">
+                        <a
+                          href={`https://github.com/${project.repo}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          {project.name}
+                        </a>
+                        <span className="ed-oss-repo">{project.repo}</span>
+                      </p>
+                      <p className="ed-oss-description">{project.description}</p>
+                      <p className="ed-oss-meta">
+                        <span title={`${project.stars} stars`}>★ {formatStars(project.stars)}</span>
+                        <span aria-hidden="true">·</span>
+                        <a
+                          href={`https://github.com/${project.repo}/pulls?q=${mergedQuery}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          已合并 {project.merged} 个 PR
+                        </a>
+                        {project.mergedNote ? (
+                          <span className="ed-oss-note">（{project.mergedNote}）</span>
+                        ) : null}
+                      </p>
+                    </div>
+                  </li>
+                );
+              })}
             </ul>
           </section>
 
           <section className="ed-section ed-reveal" id="posts">
             <h2>文章</h2>
             <ul className="ed-list ed-posts">
+              <li>
+                <Link to="/posts/canvasphere-canvas-retrospective">Canvasphere 复盘：把 AIGC 做成一块画布</Link>
+                <time dateTime="2026-12-30">2026.12.30</time>
+              </li>
+              <li>
+                <Link to="/posts/mcp-tool-security">MCP 工具链的安全设计：工具不是越多越好</Link>
+                <time dateTime="2026-12-30">2026.12.30</time>
+              </li>
+              <li>
+                <Link to="/posts/five-harness-comparison">五个 Harness 的机制对比：DSH、Pi、Codex、Claude Code、LangChain</Link>
+                <time dateTime="2026-12-30">2026.12.30</time>
+              </li>
+              <li>
+                <Link to="/posts/enterprise-kb-document-cleaning">企业知识库的文档清洗：脏数据是怎么把 RAG 拖垮的</Link>
+                <time dateTime="2026-12-30">2026.12.30</time>
+              </li>
+              <li>
+                <Link to="/posts/citable-knowledge-answers">回答有据可查：让知识库的每句话都能溯源</Link>
+                <time dateTime="2026-12-30">2026.12.30</time>
+              </li>
+              <li>
+                <Link to="/posts/personal-site-geo-playbook">个人站点的 GEO 实操：sitemap、结构化数据与内链</Link>
+                <time dateTime="2026-12-30">2026.12.30</time>
+              </li>
               <li>
                 <Link to="/posts/craftsail-radar-breakout-posts">在别人之前发现爆款帖子：为什么要看倍数，不看大号</Link>
                 <time dateTime="2026-12-29">2026.12.29</time>
@@ -190,11 +295,29 @@ export function EditorialHome() {
               </li>
               <li>
                 <span>RAG</span>
-                <span className="ed-note-description">检索增强生成和企业知识库怎么做才可信。我在这里写长期记忆、向量检索和知识库的工程细节。</span>
+                <span className="ed-note-description">检索增强生成和企业知识库怎么做才可信。我在这里写长期记忆、向量检索和知识库的工程细节，起点是<Link to="/posts/enterprise-kb-document-cleaning">企业知识库的文档清洗</Link>。</span>
               </li>
               <li>
                 <span>AIGC</span>
-                <span className="ed-note-description">生成式内容的产品形态。我在这里写 Canvasphere 的画布实验，以及内容生产被 AI 改写之后的新玩法。</span>
+                <span className="ed-note-description">生成式内容的产品形态。我在这里写 Canvasphere 的画布实验，以及内容生产被 AI 改写之后的新玩法，复盘在<Link to="/posts/canvasphere-canvas-retrospective">Canvasphere 复盘</Link>。</span>
+              </li>
+            </ul>
+          </section>
+
+          <section className="ed-section ed-reveal" id="reading-paths">
+            <h2>阅读路径</h2>
+            <ul className="ed-list ed-notes">
+              <li>
+                <span>Agent 落地线</span>
+                <span className="ed-note-description">从最小循环到生产管控：<Link to="/posts/mini-agent-100-lines">100 行代码写一个 Agent</Link> → <Link to="/posts/enterprise-agent-permissions">企业级 Agent 权限落地</Link> → <Link to="/posts/mcp-tool-security">MCP 工具链的安全设计</Link> → <Link to="/posts/agent-evaluation-with-fixed-evidence">用固定证据评测已经上线的 Agent</Link>。</span>
+              </li>
+              <li>
+                <span>知识库线</span>
+                <span className="ed-note-description">从脏数据到可信答案：<Link to="/posts/enterprise-kb-document-cleaning">企业知识库的文档清洗</Link> → <Link to="/posts/citable-knowledge-answers">回答有据可查</Link> → <Link to="/posts/bge-m3-milvus-long-term-memory">给 Agent 装上长期记忆</Link>。</span>
+              </li>
+              <li>
+                <span>内容增长线</span>
+                <span className="ed-note-description">从被找到到被引用：<Link to="/posts/seo-to-geo-cited-by-ai">从 SEO 到 GEO</Link> → <Link to="/posts/personal-site-geo-playbook">个人站点的 GEO 实操</Link> → <Link to="/posts/craftsail-radar-breakout-posts">在别人之前发现爆款帖子</Link>。</span>
               </li>
             </ul>
           </section>
@@ -216,7 +339,7 @@ export function EditorialHome() {
               </li>
               <li>
                 <span>正在贡献</span>
-                <span className="ed-note-description">持续给上游开源项目提 PR，截至 2026 年 12 月 29 日合并 84 个，修的都是自己用的时候真正撞上的问题。</span>
+                <span className="ed-note-description">持续给上游开源项目提 PR，截至 2026 年 12 月 31 日合并 87 个，修的都是自己用的时候真正撞上的问题。</span>
               </li>
               <li>
                 <span>正在想</span>
@@ -359,6 +482,8 @@ export function BlogPost() {
         height="1152"
         decoding="async"
       />
+
+      <p>补记一句后来的变化：现在写文章，读者还多了一个 AI。它替人读完网页再拼答案，你的文字要被它引用，就得写得清楚、结构分明。这件事我后来单独写了一篇，<Link to="/posts/seo-to-geo-cited-by-ai">从 SEO 到 GEO：内容怎么同时被搜索引擎和 AI 引用</Link>，可以连着这篇看。</p>
 
       <Heading id="maintain">小步发布，长期维护</Heading>
       <p>长期项目不用一开始就把所有功能规划好。改动控制在足够小的范围里，更靠谱。先让一篇文章有合适的版式，再补文章列表。手机上读得舒服了，再考虑更复杂的交互。</p>

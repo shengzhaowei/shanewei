@@ -15,6 +15,12 @@ import { PostCraftsailRadar } from './posts/PostCraftsailRadar';
 import { PostSeoToGeo } from './posts/PostSeoToGeo';
 import { PostEnterpriseAgentPermissions } from './posts/PostEnterpriseAgentPermissions';
 import { PostLearnAgentAi } from './posts/PostLearnAgentAi';
+import { PostCanvasphere } from './posts/PostCanvasphere';
+import { PostMcpSecurity } from './posts/PostMcpSecurity';
+import { PostFiveHarnesses } from './posts/PostFiveHarnesses';
+import { PostKbCleaning } from './posts/PostKbCleaning';
+import { PostCitableAnswers } from './posts/PostCitableAnswers';
+import { PostGeoPlaybook } from './posts/PostGeoPlaybook';
 import { ClaudeCodeBookHome, ClaudeCodeBookChapter } from './books/ClaudeCodeBook';
 import SpotifyRec from './Projects/SpotifyRec';
 import Projecttwo from './Projects/MangaProjects';
@@ -40,6 +46,12 @@ function App() {
         <Route path="/posts/seo-to-geo-cited-by-ai" element={<PostSeoToGeo />} />
         <Route path="/posts/enterprise-agent-permissions" element={<PostEnterpriseAgentPermissions />} />
         <Route path="/posts/learnagentai-dsh-harness" element={<PostLearnAgentAi />} />
+        <Route path="/posts/canvasphere-canvas-retrospective" element={<PostCanvasphere />} />
+        <Route path="/posts/mcp-tool-security" element={<PostMcpSecurity />} />
+        <Route path="/posts/five-harness-comparison" element={<PostFiveHarnesses />} />
+        <Route path="/posts/enterprise-kb-document-cleaning" element={<PostKbCleaning />} />
+        <Route path="/posts/citable-knowledge-answers" element={<PostCitableAnswers />} />
+        <Route path="/posts/personal-site-geo-playbook" element={<PostGeoPlaybook />} />
         <Route path="/books/claude-code" element={<ClaudeCodeBookHome />} />
         <Route path="/books/claude-code/:chapterId" element={<ClaudeCodeBookChapter />} />
         {/* 旧文章地址改电子书后留一个跳转，之前给过的链接不会白屏 */}
