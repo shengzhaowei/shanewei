@@ -3,7 +3,6 @@ import More from './More/more.jsx';
 import { FaGithubSquare } from 'react-icons/fa'
 import { FaXTwitter } from 'react-icons/fa6'
 import React, { useState } from 'react';
-import mascot from "./mascot.png";
 import ModeSwitch from './sunandmoon';
 import Stars from './stars';
 
@@ -17,7 +16,7 @@ const Main = () => {
       <div className="relative top-[10%] flex flex-col dark:text-white">
         <div className='flex flex-col justify-center items-center'>
             <button onClick={()=>window.location.reload()} className='rounded-full dark:shadow-2xl dark:shadow-yellow-500'>
-              <img src={mascot} alt="站点吉祥物" height={100} width={100} />
+              <img src={`${process.env.PUBLIC_URL}/avatar.svg`} alt="shane wei 的头像" height={100} width={100} className="rounded-full" />
             </button>
             <h1 className='text-black dark:text-white font-bold text-4xl md:text-5xl lg:text-6xl text-center font-tnr'> shane wei </h1>
         </div>

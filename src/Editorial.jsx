@@ -207,8 +207,8 @@ export function EditorialHome() {
             <div className="ed-hero-media">
               <img
                 className="ed-portrait"
-                src={`${process.env.PUBLIC_URL}/mascot.png`}
-                alt="shane wei 的手绘猫咪插画，一只头顶灯泡的猫"
+                src={`${process.env.PUBLIC_URL}/avatar.svg`}
+                alt="shane wei 的头像"
                 width="680"
                 height="680"
                 decoding="async"
