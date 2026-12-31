@@ -43,7 +43,7 @@ export function ClaudeCodeBookHome() {
   useScrollToTopOnMount();
   useBookMeta(
     'Claude Code 电子书 · 从上手到深入',
-    '一份从 npm source map 还原出来的 Claude Code 源码，写成 dg-ai-notes 那样的双轨电子书：实战上手 4 章，源码精读 7 章。',
+    '从 npm 包 source map 还原出来的 Claude Code 完整源码精读：实战上手 4 章，源码精读 8 章，带你一层层翻开终端 Agent 的真实内核。',
   );
 
   return (

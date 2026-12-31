@@ -2,26 +2,32 @@ import './App.css';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import Navigation from './Nav';
 import { EditorialHome, BlogPost } from './Editorial';
-import { PostContextMemory } from './PostContextMemory';
-import { PostAgentEvaluation } from './posts/PostAgentEvaluation';
-import { PostClaudeSubagents } from './posts/PostClaudeSubagents';
-import { PostErpAgent } from './posts/PostErpAgent';
-import { PostMiniAgent } from './posts/PostMiniAgent';
-import { PostMultiAgent } from './posts/PostMultiAgent';
-import { PostAgentMemory } from './posts/PostAgentMemory';
-import { PostLangchainMemory } from './posts/PostLangchainMemory';
-import { PostBgeMilvusMemory } from './posts/PostBgeMilvusMemory';
-import { PostCraftsailRadar } from './posts/PostCraftsailRadar';
-import { PostSeoToGeo } from './posts/PostSeoToGeo';
-import { PostEnterpriseAgentPermissions } from './posts/PostEnterpriseAgentPermissions';
-import { PostLearnAgentAi } from './posts/PostLearnAgentAi';
-import { PostCanvasphere } from './posts/PostCanvasphere';
-import { PostMcpSecurity } from './posts/PostMcpSecurity';
-import { PostFiveHarnesses } from './posts/PostFiveHarnesses';
-import { PostKbCleaning } from './posts/PostKbCleaning';
-import { PostCitableAnswers } from './posts/PostCitableAnswers';
-import { PostGeoPlaybook } from './posts/PostGeoPlaybook';
+// Agent 核心与生产落地
+import { PostAgentEvaluation } from './posts/agent/PostAgentEvaluation';
+import { PostClaudeSubagents } from './posts/agent/PostClaudeSubagents';
+import { PostErpAgent } from './posts/agent/PostErpAgent';
+import { PostMiniAgent } from './posts/agent/PostMiniAgent';
+import { PostMultiAgent } from './posts/agent/PostMultiAgent';
+import { PostEnterpriseAgentPermissions } from './posts/agent/PostEnterpriseAgentPermissions';
+import { PostMcpSecurity } from './posts/agent/PostMcpSecurity';
+// 记忆、RAG 与企业知识库
+import { PostContextMemory } from './posts/memory-rag/PostContextMemory';
+import { PostAgentMemory } from './posts/memory-rag/PostAgentMemory';
+import { PostLangchainMemory } from './posts/memory-rag/PostLangchainMemory';
+import { PostBgeMilvusMemory } from './posts/memory-rag/PostBgeMilvusMemory';
+import { PostKbCleaning } from './posts/memory-rag/PostKbCleaning';
+import { PostCitableAnswers } from './posts/memory-rag/PostCitableAnswers';
+// AI Infra 与 Harness 拆解
+import { PostLearnAgentAi } from './posts/harness-infra/PostLearnAgentAi';
+import { PostFiveHarnesses } from './posts/harness-infra/PostFiveHarnesses';
+// SEO / GEO、AIGC 与产品复盘
+import { PostCraftsailRadar } from './posts/geo-product/PostCraftsailRadar';
+import { PostSeoToGeo } from './posts/geo-product/PostSeoToGeo';
+import { PostCanvasphere } from './posts/geo-product/PostCanvasphere';
+import { PostGeoPlaybook } from './posts/geo-product/PostGeoPlaybook';
+// 电子书与 CraftSail 出海运营手册
 import { ClaudeCodeBookHome, ClaudeCodeBookChapter } from './books/ClaudeCodeBook';
+import { CraftsailBookHome, CraftsailBookArticle } from './craftsail-book/CraftsailBookPage';
 import SpotifyRec from './Projects/SpotifyRec';
 import Projecttwo from './Projects/MangaProjects';
 import Interests from './More/interests';
@@ -52,6 +58,8 @@ function App() {
         <Route path="/posts/enterprise-kb-document-cleaning" element={<PostKbCleaning />} />
         <Route path="/posts/citable-knowledge-answers" element={<PostCitableAnswers />} />
         <Route path="/posts/personal-site-geo-playbook" element={<PostGeoPlaybook />} />
+        <Route path="/craftsail-book" element={<CraftsailBookHome />} />
+        <Route path="/craftsail-book/:category/:slug" element={<CraftsailBookArticle />} />
         <Route path="/books/claude-code" element={<ClaudeCodeBookHome />} />
         <Route path="/books/claude-code/:chapterId" element={<ClaudeCodeBookChapter />} />
         {/* 旧文章地址改电子书后留一个跳转，之前给过的链接不会白屏 */}

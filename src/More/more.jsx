@@ -7,13 +7,13 @@ const Me = () => {
     <div className='mt-8 mx-auto w-3/4 lg:w-2/4 h-[50svh] text-sm md:text-lg lg:text-xl'>
       <div className="text-start">
         <p className="leading-relaxed">
-          你好，我是 shane wei。欢迎来到我在互联网上的一角！我会在这里分享自己的工作、项目，以及正在学习的东西。
+          你好，我是 shane wei，欢迎溜达到我在互联网上的这个小角落。平时折腾的项目、踩过的坑和刚学明白的东西，都会慢慢往这儿放。
         </p>
       </div>
 
       <div className="text-start mt-10">
         <p className="leading-relaxed">
-          这一部分暂时还是占位内容，之后会在这里补充我的经历、技能和项目。
+          这一块先占个坑，等手头理顺了再把经历、技能和项目一个个补进来。
         </p>
       </div>
     </div>
@@ -43,19 +43,19 @@ const Hobbies = () => {
     <div className='mt-8 mx-auto w-3/4 lg:w-2/4 h-[50svh] text-sm md:text-lg lg:text-xl'>
       <div className="text-start">
         <p className="leading-relaxed">
-          工作之外，我在空闲时喜欢尝试各种事情。最近比较专注的是攀岩，想尽快把基本功练好。如果你有适合新手的提升建议，欢迎告诉我！
+          下班之后，我挺爱瞎折腾点别的。最近一头扎进了攀岩，正老老实实打基本功呢——如果你也有什么对新手友好的野路子或经验，欢迎随时丢给我。
         </p>
       </div>
 
       <div className="mt-10 text-start">
         <p className="leading-relaxed">
-          其他爱好还有阅读（<a target='_blank' rel='noopener noreferrer' href='https://myanimelist.net/' className="font-bold font-satoshi italic pr-1 -ml-1 text-sumi hover:text-sumi-dark dark:text-white">漫画</a>和书）、游泳，以及去健身房锻炼。
+          别的消遣也就那几样：看看书、刷刷<a target='_blank' rel='noopener noreferrer' href='https://myanimelist.net/' className="font-bold font-satoshi italic pr-1 -ml-1 text-sumi hover:text-sumi-dark dark:text-white">漫画</a>、游个泳，或者去健身房出出汗。
         </p>
       </div>
 
       <div className="mt-10 text-start">
         <p className="leading-relaxed">
-          最近没有怎么玩电子游戏，不过我挺自豪自己通关过
+          最近没怎么碰游戏，不过说起来我还挺得意自己把
           <a
             target="_blank"
             href='https://supercell.com/en/games/clashofclans/'
@@ -65,8 +65,9 @@ const Hobbies = () => {
             onMouseEnter={handleMouseEnter}
             onMouseLeave={handleMouseLeave}
           >
-            《部落冲突》。
+            《部落冲突》
           </a>
+          给打通了。
           {showImage && (
             <div
               className="absolute pointer-events-none transform z-50"
@@ -82,7 +83,7 @@ const Hobbies = () => {
               />
             </div>
           )}
-          最近时间不多，但以前也玩过 Supercell 的其他游戏。
+          现在时间没以前富裕了，但当年 Supercell 家其他几款也没少玩。
         </p>
       </div>
     </div>
@@ -94,10 +95,10 @@ const Self = () => {
     <div className='mt-8 mx-auto w-3/4 lg:w-2/4 h-[50svh] text-sm md:text-lg lg:text-xl'>
       <div className="text-center">
         <p className="leading-relaxed">
-          你好，我是 shane wei。欢迎来到我在互联网上的一角！
+          你好，我是 shane wei，欢迎来我在互联网上的小角落坐坐。
         </p>
         <p className="my-8 leading-relaxed">
-          以后我会慢慢补充这里的内容。感谢来访！
+          这边还会一点点往里填东西，谢谢你能点进来看看。
         </p>
 
         <img

@@ -277,8 +277,9 @@ export const SiteHeader = ({ current, postsHref }) => {
       <div className="ed-header-side">
         <nav className="ed-nav" aria-label="主导航">
           <Link to="/" aria-current={current === 'about' ? 'page' : undefined}>关于</Link>
-          <a href={postsHref} aria-current={current === 'posts' ? 'page' : undefined}>文章</a>
-          {/* 详解Agent：悬停或点开下拉，选一本电子书进去 */}
+          <a href={postsHref} aria-current={current === 'posts' ? 'page' : undefined}>专栏目录</a>
+          <Link to="/craftsail-book" aria-current={current === 'handbook' ? 'page' : undefined}>出海手册</Link>
+          {/* 电子书与手册：悬停或点开下拉 */}
           <div
             className="ed-nav-drop"
             ref={dropRef}
@@ -293,7 +294,7 @@ export const SiteHeader = ({ current, postsHref }) => {
               onClick={toggleBooks}
               onFocus={openBooks}
             >
-              详解Agent
+              电子书
               <span className="ed-nav-drop-caret" aria-hidden="true">▾</span>
             </button>
             {booksOpen && (
@@ -303,9 +304,13 @@ export const SiteHeader = ({ current, postsHref }) => {
                 onMouseEnter={openBooks}
                 onMouseLeave={scheduleCloseBooks}
               >
+                <Link to="/craftsail-book" role="menuitem" onClick={() => setBooksOpen(false)}>
+                  <span className="ed-nav-drop-title">CraftSail 出海运营手册</span>
+                  <span className="ed-nav-drop-desc">增长 · SEO · 工程 · 译文（32 篇）</span>
+                </Link>
                 <Link to="/books/claude-code" role="menuitem" onClick={() => setBooksOpen(false)}>
-                  <span className="ed-nav-drop-title">Claude Code</span>
-                  <span className="ed-nav-drop-desc">源码精读电子书</span>
+                  <span className="ed-nav-drop-title">Claude Code 源码精读</span>
+                  <span className="ed-nav-drop-desc">实战 4 章 + 源码 8 章电子书</span>
                 </Link>
               </div>
             )}

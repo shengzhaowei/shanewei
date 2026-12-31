@@ -23,13 +23,12 @@ const Projectone = () => {
       className='align-center border-2 rounded-sm px-8 py-4 font-semibold my-4 hover:scale-105'>代码仓库</a>
     </Fragment>
       <h3
-      className='font-bold text-xl md:text-2xl lg:text-3xl mt-16'>项目详情</h3>
+      className='font-bold text-xl md:text-2xl lg:text-3xl mt-16'>这是个啥</h3>
       <p data-aos="fade-in"  data-aos-delay="600"
       className='mt-12 text-center mb-12'>
-      一个基于 Spotify API 的网页应用，可以获取用户常听的歌曲、生成推荐并创建播放列表。
-      使用 React、Tailwind 和 Spotify API 构建。
+      接上 Spotify API 写的小工具，拉取你平时循环最多的歌，按口味生成新推荐，顺手直接建好歌单。用 React、Tailwind 和 Spotify API 拼起来的。
       </p>
-      <p>更多细节待补充</p>
+      <p>细节还在慢慢补。</p>
       </div>
     </div>
   );

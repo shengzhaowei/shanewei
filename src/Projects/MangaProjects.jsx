@@ -15,13 +15,12 @@ const Projecttwo = () => {
       <Fragment data-aos="fade-in"  data-aos-delay="200">
     </Fragment>
       <h3
-      className='font-bold text-xl md:text-2xl lg:text-3xl mt-16'>项目详情</h3>
+      className='font-bold text-xl md:text-2xl lg:text-3xl mt-16'>这是个啥</h3>
       <p data-aos="fade-in"  data-aos-delay="600"
       className='mt-12 text-center mb-12 w-auto px-40'>
-      一个由 Python 爬虫生成的漫画数据库，收录标题、类型、评分等信息。交互式网页应用会用类似 Spotify「每周发现」的算法生成漫画推荐。
-      使用 Python、Next.js、Supabase、Tailwind 等技术。
+      拿 Python 爬虫攒了一套漫画库，标题、题材、评分都收在里面，然后照着 Spotify「每周发现」的思路做个网页应用，专门给你推可能对胃口的漫画。技术栈是 Python、Next.js、Supabase 加 Tailwind。
       </p>
-      <p>仍在制作中</p>
+      <p>还在打磨中，写好了再放链接。</p>
       </div>
     </div>
   );
