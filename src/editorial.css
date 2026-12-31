@@ -465,6 +465,70 @@
   font-size: 0.78rem;
 }
 
+
+.ed-x-intro {
+  color: var(--ed-muted);
+  margin-bottom: 1rem;
+  line-height: 1.75;
+}
+
+.ed-x-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+}
+
+@media (min-width: 640px) {
+  .ed-x-list {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.ed-x-card {
+  min-width: 0;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--ed-rule);
+  border-radius: 10px;
+  background: var(--ed-bg);
+  transition: background-color 0.18s ease;
+}
+
+.ed-x-card:hover {
+  background: var(--ed-soft);
+}
+
+.ed-x-title {
+  font-weight: 600;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.ed-x-summary {
+  color: var(--ed-muted);
+  font-size: 0.92rem;
+  line-height: 1.65;
+  margin-top: 0.3rem;
+}
+
+.ed-x-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: baseline;
+  color: var(--ed-faint);
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+  margin-top: 0.5rem;
+}
+
+.ed-x-meta a {
+  color: var(--ed-accent);
+  font-weight: 600;
+}
+
 .ed-footer {
   margin-top: auto;
   padding: 5.5rem 0 2.25rem;

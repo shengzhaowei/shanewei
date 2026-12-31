@@ -49,6 +49,119 @@ const formatStars = (stars) =>
     ? `${(stars / 1000).toFixed(1).replace(/\.0$/, '')}k`
     : `${stars}`;
 
+
+// X 精选数据。账号数字来自 2026-12-29 截图，帖子浏览/赞/转发来自
+// 2026-12-30 原创奖励选帖页截图；截图里被裁掉的指标记为 null，不渲染。
+// 带 url 的 4 条是用户 2026-12-31 给的原帖链接，指标为当日页面核查值；
+// 其余没有确切帖子链接，统一链到账号主页，不编造 status 链接。
+const X_PROFILE_URL = 'https://x.com/szw666888';
+
+const X_POSTS = [
+  {
+    title: '英伟达不装了，直接掀桌：开源 NOCA 杀入 Computer Use 战场',
+    summary: '介绍英伟达开源的 NVIDIA Open Computer Agent（NOCA），让 AI 在隔离环境里操控桌面、浏览器与终端，和 Anthropic Computer Use、OpenAI Skydive 正面竞争。',
+    date: '2026-12-20', views: '50.2万', likes: 4313, reposts: 486,
+    url: 'https://x.com/szw666888/status/2134453829488017882',
+  },
+  {
+    title: '为什么 90% 的企业 Agent 死在了 Demo 阶段',
+    summary: '分析企业 Agent 进不了生产环境的原因，提出用可执行业务本体、受控动作和前线部署工程（FDE）打通生产最后一公里。',
+    date: '2026-12-16', views: '2.7万', likes: 147, reposts: 21,
+    url: 'https://x.com/szw666888/status/2133118220605526113',
+    internal: '/posts/enterprise-agent-permissions', internalLabel: '站内长文：企业级 Agent 权限落地',
+  },
+  {
+    title: '微软 CEO 纳德拉长文解读：AI 时代谁会被甩下车',
+    summary: '拆纳德拉的长文，讲 AI 时代拉开差距的不是学历和证书，而是能不能跟上网络安全与前沿 AI 的新规则。',
+    date: '2026-12-21', views: '21.5K', likes: 24, reposts: 9,
+  },
+  {
+    title: 'Grok Bot 额度年底翻倍，个人套餐才吃得到',
+    summary: '提醒 Grok Bot 年底额度翻倍只限个人套餐、周额度不滚存，高耗能工作流要趁窗口期跑。',
+    date: '2026-12-23', views: '6.7K', likes: 19, reposts: 1,
+  },
+  {
+    title: '多智能体执行 Runtime 架构设计，8 张大图讲透',
+    summary: '把多智能体执行运行时讲成垫在业务逻辑底下的操作系统层，控制、调度、沙箱与恢复一次画清。',
+    date: '2026-12-23', views: '6.3K', likes: 139, reposts: 25,
+    internal: '/posts/multi-agent-guide', internalLabel: '站内长文：Multi-Agent 拆解',
+  },
+  {
+    title: '大模型推理优化全景图：从 KV Cache、PagedAttention 到 SGLang、vLLM 生产选型',
+    summary: '系统梳理 KV Cache、PagedAttention、FlashAttention、投机解码等推理优化机制，比较 SGLang、vLLM、TensorRT-LLM 的生产选型。',
+    date: '2026-12-20', views: '4,800', likes: 23, reposts: 8,
+    url: 'https://x.com/szw666888/status/2134463231779557640',
+  },
+  {
+    title: '土豆姐 @poteto 的故事：自学编程到被请去美国技术大会演讲',
+    summary: '讲 Lauren Tan 从金融和 Excel 宏转到写代码、被开源大佬点名去顶级技术大会演讲的真实经历。',
+    date: '2026-12-23', views: '4.7K', likes: 74, reposts: 4,
+  },
+  {
+    title: '英伟达 Nemotron 开源：30B 只激活 3B，正面刚中国开源模型',
+    summary: '解读 Nemotron-Labs Cascade-3-30B-A3B 的架构取舍，52 层只留 6 层 Attention，上下文拉到 1M。',
+    date: '2026-12-21', views: '2.3K', likes: 11, reposts: null,
+  },
+  {
+    title: 'OpenAI 的 Skydive，被一台笔记本电脑堵着门打',
+    summary: '一台 MacBook Pro 跑 26.4B 开源小模型加符号世界模型，操作电脑比 Skydive 还快，成本几乎为零。',
+    date: '2026-12-22', views: '1.7K', likes: 23, reposts: 2,
+  },
+  {
+    title: '面试官问：Agent 调退款接口超时重试，用户收到两笔钱怎么办',
+    summary: '用一个退款接口超时重试、进程重启又执行一遍的面试题，讲 Agent 写操作为什么必须先想幂等和恢复。',
+    date: '2026-12-22', views: '393', likes: 1, reposts: null,
+    internal: '/posts/mcp-tool-security', internalLabel: '站内长文：MCP 工具链的安全设计',
+  },
+  {
+    title: '到底什么是 Harness Engineering？',
+    summary: '把 Harness 讲成管执行、管风控、管兜底的底座，和 Prompt、Context 两个词放在一起分清边界。',
+    date: '2026-12-22', views: '293', likes: 3, reposts: null,
+    internal: '/posts/five-harness-comparison', internalLabel: '站内长文：五个 Harness 的机制对比',
+  },
+  {
+    title: '讲透企业级 Agent 权限落地：从提示词防越权，到数据库引擎硬锁死',
+    summary: '企业级 Agent 权限的长帖，从提示词防越权一路讲到数据库引擎层把数据边界锁死。',
+    date: '2026-12-14', views: null, likes: null, reposts: null,
+    url: 'https://x.com/szw666888/status/2132435983140532720',
+    internal: '/posts/enterprise-agent-permissions', internalLabel: '站内同名长文',
+  },
+  {
+    title: '硅谷最离谱的一笔天价挖人',
+    summary: '聊硅谷一笔天价挖人背后的条件与代价，看顶尖 AI 人才的价格是怎么被抬起来的。',
+    date: '2026-12-23', views: null, likes: null, reposts: null,
+  },
+  {
+    title: '几百份 PDF 和会议纪要喂 Claude 当第二大脑，已经弱爆了',
+    summary: '反思把几百份 PDF 和会议纪要一股脑塞进 Claude 的做法，讲个人知识库该怎么重新组织。',
+    date: '2026-12-22', views: null, likes: null, reposts: null,
+    internal: '/posts/enterprise-kb-document-cleaning', internalLabel: '站内长文：企业知识库的文档清洗',
+  },
+  {
+    title: '拆解腾讯 WeClaw：生产级 Agent 难的不只是模型',
+    summary: '拆腾讯内部生产级 Agent 平台 WeClaw 的一年复盘，讲业务团队搭 Agent 的底座要管哪些事。',
+    date: '2026-12-22', views: null, likes: null, reposts: null,
+    internal: '/posts/five-harness-comparison', internalLabel: '站内长文：五个 Harness 的机制对比',
+  },
+  {
+    title: '别在一个窗口里跟 AI 硬磕：土豆姐怎么让一排 Grok Bot 并行干活',
+    summary: '看 @poteto 怎么并行使唤一排 Grok Bot，讲额度不够用时差的往往是工作方式而不是套餐。',
+    date: '2026-12-22', views: null, likes: null, reposts: null,
+    internal: '/posts/claude-code-subagents-code-reviewer', internalLabel: '站内长文：Subagent 不是多开一个聊天框',
+  },
+  {
+    title: '别光盯着换模型：决定 Agent 能不能干重活的 9 个工程模式',
+    summary: '上下文压缩、记忆笔记、子 Agent、工具搜索、沙箱等 9 个工程模式，决定 Agent 能不能干长活重活。',
+    date: '2026-12-22', views: null, likes: null, reposts: null,
+    internal: '/posts/context-window-as-cache', internalLabel: '站内长文：把上下文窗口当作缓存来设计',
+  },
+  {
+    title: '黄仁勋的节日全员信',
+    summary: '聊黄仁勋节日全员信的写法，和普通老板过节邮件的区别。',
+    date: '2026-12-22', views: null, likes: null, reposts: null,
+  },
+];
+
 const SocialLinks = () => (
   <div className="ed-socials" aria-label="社交链接">
     <a
@@ -79,7 +192,7 @@ const SocialLinks = () => (
 export function EditorialHome() {
   usePageMeta(
     '盛兆威 · 个人网站',
-    '盛兆威（shane wei）的个人网站。Craftsail 联合创始人，做企业级 AI Agent、MCP 工具链、企业知识库与安全评测，写 SEO/GEO、AI Agents、AI Infra、RAG、AIGC 五个方向的长期记录。'
+    '盛兆威（shane wei，X 账号 @szw666888）的个人网站。Craftsail 联合创始人，做企业级 AI Agent、MCP 工具链、企业知识库与安全评测，写 SEO/GEO、AI Agents、AI Infra、RAG、AIGC 五个方向的长期记录，收录他在 X 上的热门帖子中文摘要。'
   );
   useReveal();
 
@@ -189,6 +302,44 @@ export function EditorialHome() {
                   </li>
                 );
               })}
+            </ul>
+          </section>
+
+
+          <section className="ed-section ed-reveal" id="x-posts">
+            <h2>在 X 上写什么</h2>
+            <p className="ed-x-intro">
+              X 是海外最大的公开讨论平台，国内读者可以把它理解成一个全球版的微博。我是盛兆威（shane wei），在 X 上的账号是{' '}
+              <a href={X_PROFILE_URL} target="_blank" rel="noopener noreferrer">@szw666888</a>
+              ，蓝标认证，住在北京，是 Craftsail 联合创始人。简介写的是「Co-founder of Craftsail: find breakout posts before everyone else」，中文意思是做 Craftsail，在别人之前发现爆款帖子；关注方向是 SEO/GEO、AI Agents、AI Infra、RAG、AIGC。截至 2026 年 12 月 29 日，粉丝 3,643、关注 1,879，账号链接 craftsail.com。
+            </p>
+            <p className="ed-x-intro">
+              我在 X 上分享五件事：AI Agent 的工程落地判断、Harness 与多智能体的机制拆解、企业知识库与 RAG 的实操、SEO/GEO 与内容增长的观察、AIGC 工具和模型的实测。写法是原创技术拆解加工程判断，热门帖子先在 X 上跑，沉淀下来的长文再回到这个站。下面是近期跑出来的帖子，按浏览量排，数据截至 2026 年 12 月 31 日。
+            </p>
+            <ul className="ed-x-list">
+              {X_POSTS.map((post) => (
+                <li className="ed-x-card" key={post.title}>
+                  <p className="ed-x-title">
+                    <a
+                      href={post.url || X_PROFILE_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {post.title}
+                    </a>
+                  </p>
+                  <p className="ed-x-summary">{post.summary}</p>
+                  <p className="ed-x-meta">
+                    <time dateTime={post.date}>{post.date.replaceAll('-', '.')}</time>
+                    {post.views ? <span>浏览 {post.views}</span> : null}
+                    {post.likes !== null ? <span>赞 {post.likes}</span> : null}
+                    {post.reposts !== null ? <span>转发 {post.reposts}</span> : null}
+                    {post.internal ? (
+                      <Link to={post.internal}>{post.internalLabel}</Link>
+                    ) : null}
+                  </p>
+                </li>
+              ))}
             </ul>
           </section>
 
