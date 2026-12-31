@@ -1,0 +1,13 @@
+---
+import Reader from '../../layouts/Reader.astro';
+import { PostsIndex } from '../../components/PostsIndex';
+import { POSTS } from '../../lib/posts';
+import { POSTS_INDEX as page } from '../../lib/pages';
+import { SITE } from '../../lib/site';
+import { breadcrumb, itemList } from '../../lib/schema';
+
+const schema = [breadcrumb([page.title, page.path]), itemList(page.title, POSTS)];
+---
+<Reader path={page.path} title={`${page.title} | ${SITE.name}`} description={page.description} schema={schema}>
+  <PostsIndex />
+</Reader>

@@ -1,9 +1,7 @@
-import React, { useEffect, useMemo, useState } from 'react';
-import { Link, Navigate, useParams } from 'react-router-dom';
-import '../editorial.css';
+import React from 'react';
+import { Link } from '../components/Link';
+import '../styles/editorial.css';
 import {
-  usePageMeta,
-  useReveal,
   BackToTop,
   SiteHeader,
   Footer,
@@ -12,7 +10,6 @@ import {
 import {
   CRAFTSAIL_BOOK_CATEGORIES,
   ALL_CRAFTSAIL_ARTICLES,
-  findCraftsailArticle,
   findCraftsailCategory,
   getCraftsailArticleNeighbors,
 } from './catalog';
@@ -21,28 +18,11 @@ import { MarkdownRenderer, extractMarkdownToc } from './MarkdownRenderer';
 const REPO_URL = 'https://github.com/craftsail/craftsail-book';
 
 export function CraftsailBookHome() {
-  const [activeCat, setActiveCat] = useState('all');
-
-  usePageMeta(
-    'CraftSail 出海运营手册 · shane wei',
-    '收录 craftsail-book 全部 32 篇出海实操文章：增长与商业化、SEO 与 AI 搜索收录、建站工程接入、海外一手参考译文。'
-  );
-  useReveal();
-
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
-
-  const visibleCategories =
-    activeCat === 'all'
-      ? CRAFTSAIL_BOOK_CATEGORIES
-      : CRAFTSAIL_BOOK_CATEGORIES.filter((c) => c.id === activeCat);
-
   return (
     <div className="editorial">
       <a className="ed-skip" href="#ed-main">跳到正文</a>
       <div className="ed-page ed-home">
-        <SiteHeader current="handbook" postsHref="/#posts" />
+        <SiteHeader current="handbook" />
 
         <main id="ed-main">
           <section className="ed-handbook-hero">
@@ -72,7 +52,7 @@ export function CraftsailBookHome() {
             </div>
             <div className="ed-handbook-hero-art">
               <img
-                src={`${process.env.PUBLIC_URL}/editorial-illustrations/section-craftsail-book.jpg`}
+                src="/editorial-illustrations/section-craftsail-book.jpg"
                 alt="纸船驶向出海海图与指南针的手绘社论插画"
                 loading="eager"
                 decoding="async"
@@ -80,30 +60,17 @@ export function CraftsailBookHome() {
             </div>
           </section>
 
-          <nav className="ed-filter-bar" aria-label="手册分目录筛选">
-            <button
-              type="button"
-              className={`ed-filter-pill${activeCat === 'all' ? ' is-active' : ''}`}
-              onClick={() => setActiveCat('all')}
-            >
-              全部目录
-              <span className="ed-filter-count">{ALL_CRAFTSAIL_ARTICLES.length}</span>
-            </button>
+          <nav className="ed-filter-bar" aria-label="手册分目录">
             {CRAFTSAIL_BOOK_CATEGORIES.map((cat) => (
-              <button
-                key={cat.id}
-                type="button"
-                className={`ed-filter-pill${activeCat === cat.id ? ' is-active' : ''}`}
-                onClick={() => setActiveCat(cat.id)}
-              >
+              <a key={cat.id} className="ed-filter-pill" href={`#dir-${cat.id}`}>
                 {cat.name}
                 <span className="ed-filter-count">{cat.articles.length}</span>
-              </button>
+              </a>
             ))}
           </nav>
 
           <div className="ed-shelf-stack">
-            {visibleCategories.map((cat) => (
+            {CRAFTSAIL_BOOK_CATEGORIES.map((cat) => (
               <section key={cat.id} className="ed-shelf-card" id={`dir-${cat.id}`}>
                 <header className="ed-shelf-head">
                   <div>
@@ -145,23 +112,10 @@ export function CraftsailBookHome() {
   );
 }
 
-export function CraftsailBookArticle() {
-  const { category, slug } = useParams();
-  const article = findCraftsailArticle(category, slug);
+export function CraftsailBookArticle({ article }) {
+  const { category, slug } = article;
   const categoryObj = findCraftsailCategory(category);
-
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [category, slug]);
-
-  const toc = useMemo(
-    () => (article ? extractMarkdownToc(article.content) : []),
-    [article]
-  );
-
-  if (!article) {
-    return <Navigate to="/craftsail-book" replace />;
-  }
+  const toc = extractMarkdownToc(article.content);
 
   const { prev, next } = getCraftsailArticleNeighbors(category, slug);
   const sourceBlobUrl = `${REPO_URL}/blob/main/${encodeURI(article.sourcePath)}`;
@@ -226,12 +180,12 @@ export function CraftsailBookArticle() {
 
   return (
     <PostLayout
+      current="handbook"
       title={article.title}
       dek={article.summary}
       dateTime="2026-12-31"
       date={`CraftSail 出海手册 · ${categoryObj ? categoryObj.name : category}`}
       readingTime={article.readingTime}
-      metaDescription={article.summary}
       link={{ href: sourceBlobUrl, label: 'GitHub 原文' }}
       toc={toc}
       references={references}

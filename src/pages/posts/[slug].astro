@@ -1,0 +1,19 @@
+---
+import Reader from '../../layouts/Reader.astro';
+import { POSTS, directoryOf } from '../../lib/posts';
+import { SITE } from '../../lib/site';
+import { article, breadcrumb } from '../../lib/schema';
+
+export const getStaticPaths = () => POSTS.map((post) => ({ params: { slug: post.slug }, props: { post } }));
+
+const { post } = Astro.props;
+const { Component, path, title, metaDescription: description, dateTime: published, updated: modified } = post;
+const section = directoryOf(post).name;
+const schema = [
+  article('BlogPosting', { path, title, description, published, modified, section }),
+  breadcrumb(['原创专栏目录', '/posts'], [title, path]),
+];
+---
+<Reader path={path} title={`${title} | ${SITE.name}`} description={description} type="article" published={published} modified={modified} section={section} schema={schema}>
+  <Component />
+</Reader>

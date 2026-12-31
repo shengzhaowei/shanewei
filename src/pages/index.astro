@@ -1,0 +1,72 @@
+---
+import Base from '../layouts/Base.astro';
+import '../styles/chart.css';
+import serif from '../assets/fonts/chart-serif.woff2?url';
+import wide from '../assets/chart-wide.webp';
+import tall from '../assets/chart-tall.webp';
+import { SITE } from '../lib/site';
+import { ISLES } from '../lib/isles';
+import { person, website } from '../lib/schema';
+
+const ports = ISLES.filter((isle) => isle.port);
+const external = (href) => (href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {});
+---
+<Base path="/" title={SITE.title} description={SITE.description} schema={[website, person]} theme={false} themeColor="#dcecef">
+  <Fragment slot="head">
+    <link rel="preload" href={serif} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={wide.src} as="image" media="(min-width: 821px)" />
+    <link rel="preload" href={tall.src} as="image" media="(max-width: 820px)" />
+    {/* 能跑 WebGL 才进入航行模式；否则（包括爬虫和没有脚本的浏览器）看到的是一页普通目录 */}
+    <script is:inline>
+      try {
+        if (document.createElement('canvas').getContext('webgl2')) document.documentElement.classList.add('sailing');
+      } catch (error) { /* 保持目录模式 */ }
+    </script>
+  </Fragment>
+
+  <div class="sea" style={`--wide:url(${wide.src});--tall:url(${tall.src})`} aria-hidden="true"><canvas id="chart"></canvas></div>
+  <div id="labels"></div>
+
+  <header id="title">
+    <h1>shane wei <br />的航海图</h1>
+    <p><span>我是 Shane Wei，做企业级 AI Agent。踩过的坑都标成了灯塔，开船过去看看，你就不用再撞一次。</span></p>
+  </header>
+
+  <nav id="nav" aria-label="主导航">
+    <a href="/posts">专栏</a>
+    <a href="/craftsail-book">手册</a>
+    <a href="/about">关于</a>
+    <button type="button" id="open-index" aria-expanded="false" aria-controls="index">直接看目录</button>
+  </nav>
+
+  <main id="index" tabindex="-1">
+    <button type="button" id="close-index">回到海上</button>
+    <h2>灯塔表</h2>
+    <div class="columns">
+      {ISLES.map((isle) => (
+        <section data-isle={isle.id} data-port={isle.port}>
+          <h3><a href={isle.href}>{isle.title}</a></h3>
+          <p>{isle.description}</p>
+          <ul>
+            {isle.items.map((item) => (
+              <li><a href={item.href} data-note={item.note} data-label={item.label} data-merged={item.merged} {...external(item.href)}>{item.title}</a></li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  </main>
+
+  <div id="ports" role="group" aria-label="自动航行到">
+    {ports.map((isle) => <button type="button" data-port={isle.id}>{isle.port}</button>)}
+  </div>
+  <aside id="sheet" aria-live="polite"></aside>
+</Base>
+<script>
+  // 先让标题和海图底图显示出来，再加载三维部分；加载失败就退回普通目录
+  if (document.documentElement.classList.contains('sailing')) {
+    const load = () => import('../scripts/chart.js').catch(() => document.documentElement.classList.remove('sailing'));
+    if ('requestIdleCallback' in window) requestIdleCallback(load, { timeout: 1200 });
+    else setTimeout(load, 200);
+  }
+</script>

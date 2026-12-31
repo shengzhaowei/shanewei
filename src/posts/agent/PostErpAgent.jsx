@@ -76,15 +76,21 @@ const APPENDIX = [
   },
 ];
 
+export const meta = {
+  slug: 'erp-agent-chatbi',
+  directory: 'agent',
+  title: "给 ERP 接上自然语言查询，一次数据智能体实践手记",
+  dek: "把一句中文提问变成业务敢信的数字，模型其实只是最后一公里。真正难啃的，是语义口径、数据层权限和一套不靠感觉的评测。",
+  dateTime: "2026-11-13",
+  date: "2026 年 11 月 13 日",
+  readingTime: "约 7 分钟",
+  metaDescription: "一次给 ERP 接入自然语言查询的真实工程复盘：为什么先做只读 ChatBI 再留 Agent 口子，以及四层架构、语义层注解、数据层行级权限、黄金题库评测和仿真测试数据的落地细节。",
+};
+
 export function PostErpAgent() {
   return (
     <PostLayout
-      title="给 ERP 接上自然语言查询，一次数据智能体实践手记"
-      dek="把一句中文提问变成业务敢信的数字，模型其实只是最后一公里。真正难啃的，是语义口径、数据层权限和一套不靠感觉的评测。"
-      dateTime="2026-11-13"
-      date="2026 年 11 月 13 日"
-      readingTime="约 7 分钟"
-      metaDescription="一次给 ERP 接入自然语言查询的真实工程复盘：为什么先做只读 ChatBI 再留 Agent 口子，以及四层架构、语义层注解、数据层行级权限、黄金题库评测和仿真测试数据的落地细节。"
+      {...meta}
       toc={TOC_ITEMS}
       references={REFERENCES}
       appendixSections={APPENDIX}
@@ -94,7 +100,7 @@ export function PostErpAgent() {
       <p>这次我们给 ERP 接上了自然语言查询。业务人员直接用中文问，系统查 ERP 给出答案，全程只读，一行生产数据没改过。说实话，动 ERP 的数据，做工程的心里都有根弦绷着：数字算错了是经营误判，权限漏了是数据泄露，要是不小心写坏一笔单子，那就是实打实的生产事故。所以项目第一天，连用哪个模型都还没敲定，我们先拍板了三条死线：只读、可审计、权限落在数据层。</p>
 
       <img
-        src={`${process.env.PUBLIC_URL}/erp-agent-chatbi-illustrations/05-waiting-number.png`}
+        src="/erp-agent-chatbi-illustrations/05-waiting-number.png"
         alt="小黑坐在取号窗口前捏着问题纸条等叫号"
         width="2048"
         height="1152"
@@ -131,7 +137,7 @@ export function PostErpAgent() {
       <p>站在业务方的角度，我挺理解大家想要「一句话自动帮我把单下了」的心情。但换到工程视角，步子迈太大，第一天就可能翻车。所以我们定了个看着保守、其实最稳的策略：MVP 做 ChatBI，架构按 Agent 留口子。接口、权限、审计全按将来能执行写操作的强度去设计，第一阶段只开放只读查询。什么时候「读」这件事大家彻底放心了，什么时候再考虑把「写」的门缝打开一点。</p>
 
       <img
-        src={`${process.env.PUBLIC_URL}/erp-agent-chatbi-illustrations/06-comparison-two-doors.png`}
+        src="/erp-agent-chatbi-illustrations/06-comparison-two-doors.png"
         alt="两扇门对照，左边 ChatBI 只读问答开着小门，右边 Agent 读写执行挂着锁链的大门，分界线是权限"
         width="2048"
         height="1152"
@@ -142,7 +148,7 @@ export function PostErpAgent() {
       <p>整个系统拆成四层：客户端、网关层、理解层、数据层。问题一路往下走，答案原路往回传。</p>
 
       <img
-        src={`${process.env.PUBLIC_URL}/erp-agent-chatbi-illustrations/03-architecture-tower.png`}
+        src="/erp-agent-chatbi-illustrations/03-architecture-tower.png"
         alt="小黑守着四层小楼，客户端、网关层、理解层、数据层，最底层上了锁"
         width="2048"
         height="1152"
@@ -159,7 +165,7 @@ export function PostErpAgent() {
       <p>你想想看，模型再聪明，它哪知道你们公司口径里的「销量」到底怎么算？哪知道查库存该翻哪张表？「某车间」在 ERP 里对应哪个编码？这些东西不在预训练语料里，全藏在业务同事的日常习惯和老表结构里。</p>
 
       <img
-        src={`${process.env.PUBLIC_URL}/erp-agent-chatbi-illustrations/01-caliber-press.png`}
+        src="/erp-agent-chatbi-illustrations/01-caliber-press.png"
         alt="小黑摇手摇压面机，问题纸条从上面进，数字票从下面出"
         width="2048"
         height="1152"
@@ -184,7 +190,7 @@ export function PostErpAgent() {
       <p>登录这边也顺带交代一下。桌面端现在走本地登录，企业单点登录已经在改版中移除了。不过调用查询服务的凭证依然设了有效期，过期必须重新登录；桌面端存凭证统一走系统级的安全存储，千万别把密钥明文塞进配置文件里。</p>
 
       <img
-        src={`${process.env.PUBLIC_URL}/erp-agent-chatbi-illustrations/02-permission-gate.png`}
+        src="/erp-agent-chatbi-illustrations/02-permission-gate.png"
         alt="小黑抱着大红挂锁守在生产库保险库前的铁栅门外"
         width="2048"
         height="1152"
@@ -196,7 +202,7 @@ export function PostErpAgent() {
       <p>千万别凭感觉调提示词。没有评测兜底，你改完一版觉得「好像变聪明了」，鬼知道今天修好这一道题，昨天本来对的那十道是不是悄悄改坏了。我们的做法是建一个黄金题库，每道题配齐自然语言问题、标准 SQL 和标准答案，Agent 跑一遍，逐题打分。</p>
 
       <img
-        src={`${process.env.PUBLIC_URL}/erp-agent-chatbi-illustrations/04-eval-sort.png`}
+        src="/erp-agent-chatbi-illustrations/04-eval-sort.png"
         alt="小黑把考卷投进四个信箱，路由错、口径错、权限错、编造答案"
         width="2048"
         height="1152"
@@ -225,7 +231,7 @@ export function PostErpAgent() {
       <p>当然，并不是说内核不用管。把开源内核的源码通读一遍，看清楚主循环、工具调用、上下文是怎么拼起来的，是理解 harness 最好的学习方式。想练手，自己写个两百行左右的最小循环过一遍手瘾也很值。只是真到了生产环境，还是老老实实用成熟框架。把有限的时间砸在语义层和评测上，比从零重写内核划算得多。</p>
 
       <img
-        src={`${process.env.PUBLIC_URL}/erp-agent-chatbi-illustrations/07-framework-ready-engine.png`}
+        src="/erp-agent-chatbi-illustrations/07-framework-ready-engine.png"
         alt="现成的发动机，中央是开源内核，周围是工具层、管控层、评测层三个定制"
         width="2048"
         height="1152"

@@ -95,19 +95,22 @@ When invoked:
   },
 ];
 
+export const meta = {
+  slug: 'claude-code-subagents-code-reviewer',
+  directory: 'agent',
+  title: "Subagent 不是多开一个聊天框",
+  dek: "翻完九百多行 Claude Code subagent 文档，我才意识到它卖的不是并行多开，而是上下文隔离。从只读的 code-reviewer 聊起，把 frontmatter 契约、成本路由和权限边界一次说透。",
+  dateTime: "2026-11-12",
+  date: "2026 年 11 月 12 日",
+  readingTime: "约 10 分钟",
+  metaDescription: "精读 Claude Code 官方 subagents 文档：从只读的 code-reviewer 出发，拆解上下文隔离、frontmatter 组织契约、模型与 effort 成本路由、权限与 Hook 边界，以及什么时候别用子代理。",
+  link: { href: 'https://code.claude.com/docs/zh-CN/sub-agents#code-reviewer', label: '原文：Claude Code 官方文档' },
+};
+
 export function PostClaudeSubagents() {
   return (
     <PostLayout
-      title="Subagent 不是多开一个聊天框"
-      dek="翻完九百多行 Claude Code subagent 文档，我才意识到它卖的不是并行多开，而是上下文隔离。从只读的 code-reviewer 聊起，把 frontmatter 契约、成本路由和权限边界一次说透。"
-      dateTime="2026-11-12"
-      date="2026 年 11 月 12 日"
-      readingTime="约 10 分钟"
-      metaDescription="精读 Claude Code 官方 subagents 文档：从只读的 code-reviewer 出发，拆解上下文隔离、frontmatter 组织契约、模型与 effort 成本路由、权限与 Hook 边界，以及什么时候别用子代理。"
-      link={{
-        href: 'https://code.claude.com/docs/zh-CN/sub-agents#code-reviewer',
-        label: '原文：Claude Code 官方文档',
-      }}
+      {...meta}
       toc={TOC_ITEMS}
       references={REFERENCES}
       appendixSections={APPENDIX}
@@ -127,7 +130,7 @@ export function PostClaudeSubagents() {
       </blockquote>
 
       <img
-        src={`${process.env.PUBLIC_URL}/claude-code-subagents-code-reviewer-illustrations/01-hands-tied-reviewer.png`}
+        src="/claude-code-subagents-code-reviewer-illustrations/01-hands-tied-reviewer.png"
         alt="小黑双手被绳子绑在身后，弯腰读代码纸，锤子够不着还打了红叉"
         width="2048"
         height="1152"
@@ -144,7 +147,7 @@ export function PostClaudeSubagents() {
       <p>还有个新手十有八九会忽略的坑：子代理是从零开始的。它看不到你之前的对话历史，看不到你调用过的 skill，也看不到你刚读过的文件。它手里唯一的线索，就是主对话发给它的那条委托消息。所以委托提示词写得清不清，差不多直接决定了子代理好不好用。「帮我看看这段代码」和「审查这次提交里新增的鉴权逻辑，重点看越权与错误处理，输出文件与行号加严重程度」，看着都在派活，其实是两码事——前者是把判断责任甩锅给子代理，后者才把判断标准稳稳抓在自己手里。</p>
 
       <img
-        src={`${process.env.PUBLIC_URL}/claude-code-subagents-code-reviewer-illustrations/02-context-box-sealed.png`}
+        src="/claude-code-subagents-code-reviewer-illustrations/02-context-box-sealed.png"
         alt="小黑把皱纸塞进纸箱封好，只递出一张干净纸条"
         width="2048"
         height="1152"
@@ -158,7 +161,7 @@ export function PostClaudeSubagents() {
       <p>再说一个整份契约里最容易被随便糊弄过去的字段：<code>description</code>。Claude 决定什么时候派出哪个子代理，靠的就是它，它本质上是路由表。文档建议你在里头写上 <code>use proactively</code> 这类触发短语，同时提醒了一句：所有子代理的描述加起来超过 15,000 个 token，启动就会报警告。我自己的体会是，<code>description</code> 是写给路由器看的，别当成简历写给人看。把触发条件交代利落，少堆能力清单，细枝末节全挪进系统提示词里——那边只有在子代理真被叫起来干活时才加载，不白占入口预算。</p>
 
       <img
-        src={`${process.env.PUBLIC_URL}/claude-code-subagents-code-reviewer-illustrations/03-infographic-signpost-routing.png`}
+        src="/claude-code-subagents-code-reviewer-illustrations/03-infographic-signpost-routing.png"
         alt="岔路口的路牌：description 是路由表，触发条件通向一扇门，系统提示词通向另一扇门"
         width="2048"
         height="1152"
@@ -173,7 +176,7 @@ export function PostClaudeSubagents() {
       <p>除了换模型，下面还藏着第二个旋钮：<code>effort</code>，一共五档——low、medium、high、xhigh、max。它能覆盖当前会话的 effort 级别，但压不过 <code>CLAUDE_CODE_EFFORT_LEVEL</code> 环境变量。我一直觉得，模型和 effort 其实是两条独立的成本线：模型决定「谁来想」，effort 决定「想多深」。给审查者调一档趁手的 effort，很多时候比无脑升顶配模型划算得多——一次 medium 的 Sonnet 审查，往往比一次 low 的 Opus 既稳当，又便宜。</p>
 
       <img
-        src={`${process.env.PUBLIC_URL}/claude-code-subagents-code-reviewer-illustrations/04-infographic-model-ladders.png`}
+        src="/claude-code-subagents-code-reviewer-illustrations/04-infographic-model-ladders.png"
         alt="三把高低不同的梯子：Haiku 轻活、Sonnet 审查、Opus 疑难，附 effort 五档与并发、嵌套上限"
         width="2048"
         height="1152"

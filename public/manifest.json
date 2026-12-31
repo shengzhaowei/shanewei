@@ -3,13 +3,18 @@
   "name": "shane wei 的个人网站",
   "icons": [
     {
-      "src": "avatar.svg",
+      "src": "/icon-192.png",
       "type": "image/png",
-      "sizes": "any"
+      "sizes": "192x192"
+    },
+    {
+      "src": "/icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512"
     }
   ],
-  "start_url": ".",
+  "start_url": "/",
   "display": "standalone",
-  "theme_color": "#fffdf8",
-  "background_color": "#ffffff"
+  "theme_color": "#dcecef",
+  "background_color": "#dcecef"
 }

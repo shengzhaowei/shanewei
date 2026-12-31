@@ -113,16 +113,22 @@ def run(agent: Agent, task: str, depth: int = 0) -> str:
   },
 ];
 
+export const meta = {
+  slug: 'multi-agent-guide',
+  directory: 'agent',
+  title: "Multi-Agent 不是多开几个 Agent：从手撕 150 行到六个开源项目的拆解",
+  dek: "一个 Agent 是一个循环，多智能体是一套分工、通信与汇总的组织方式。先手撕 150 行把底细看穿，再挨个拆 LangGraph、CrewAI、AutoGen、MetaGPT、OpenAI Agents SDK 和 Google ADK，看它们各自把哪一步做死了。",
+  dateTime: "2026-11-15",
+  date: "2026 年 11 月 15 日",
+  readingTime: "约 12 分钟",
+  metaDescription: "多智能体不是多开几个 Agent：先手撕 150 行代码看透派生、上下文隔离与汇总，再横向拆解 LangGraph、CrewAI、AutoGen、MetaGPT、OpenAI Agents SDK 与 Google ADK 的设计取舍与选型边界。",
+  link: { href: 'https://github.com/shengzhaowei/shanewei', label: '本文代码与配图所在的仓库' },
+};
+
 export function PostMultiAgent() {
   return (
     <PostLayout
-      title="Multi-Agent 不是多开几个 Agent：从手撕 150 行到六个开源项目的拆解"
-      dek="一个 Agent 是一个循环，多智能体是一套分工、通信与汇总的组织方式。先手撕 150 行把底细看穿，再挨个拆 LangGraph、CrewAI、AutoGen、MetaGPT、OpenAI Agents SDK 和 Google ADK，看它们各自把哪一步做死了。"
-      dateTime="2026-11-15"
-      date="2026 年 11 月 15 日"
-      readingTime="约 12 分钟"
-      metaDescription="多智能体不是多开几个 Agent：先手撕 150 行代码看透派生、上下文隔离与汇总，再横向拆解 LangGraph、CrewAI、AutoGen、MetaGPT、OpenAI Agents SDK 与 Google ADK 的设计取舍与选型边界。"
-      link={{ href: 'https://github.com/shengzhaowei/shanewei', label: '本文代码与配图所在的仓库' }}
+      {...meta}
       toc={TOC_ITEMS}
       references={REFERENCES}
       appendixSections={APPENDIX}
@@ -146,7 +152,7 @@ export function PostMultiAgent() {
       <p>对协调员来说，调 <code>delegate_task</code> 跟调 <code>lookup</code>、<code>calc</code> 没有任何区别。别看它只有两行，Hermes 里的 <code>delegate_task</code>、OpenAI Agents SDK 里的 handoff，掀开盖子底下也是这个工具，无非外面多包了一层路由、日志和权限。完整核心代码我放在文末附录了。</p>
       <p>跑起来一共三步。第 1 步，协调员一次连调两个 <code>delegate_task</code>，并行把调研员和分析员派出去；拿到他俩交回来的结果后，第 2 步派写手落盘写文件；第 3 步把最终结果汇总给用户。手头没 Key 也能直接验证，假模型照着剧本跑完，写出来的 <code>brief.md</code> 就是总销量 425，平均 141.7，丰台店最高。</p>
       <img
-        src={`${process.env.PUBLIC_URL}/multi-agent-guide-illustrations/01-paper-planes.png`}
+        src="/multi-agent-guide-illustrations/01-paper-planes.png"
         alt="协调员小黑站在凳上同时掷出两架纸飞机，两边小桌上的小黑伸手接"
         width="2048"
         height="1152"
@@ -158,7 +164,7 @@ export function PostMultiAgent() {
       <Heading id="patterns">五种组织方式</Heading>
       <p>大家嘴上都在说「多智能体」，其实一个词底下藏着五种完全不同的队形。把它们一眼分开的标准特别简单，就问一句：下一步归谁定？</p>
       <img
-        src={`${process.env.PUBLIC_URL}/multi-agent-guide-illustrations/03-turntable-patterns.png`}
+        src="/multi-agent-guide-illustrations/03-turntable-patterns.png"
         alt="小黑转动怪转盘，指针指向不同的工位牌"
         width="2048"
         height="1152"
@@ -177,7 +183,7 @@ export function PostMultiAgent() {
       <p>聊框架之前，得先把账单摆在桌面上。很多人一听多智能体就两眼放光，觉得三个臭皮匠一定顶个诸葛亮。先看一组特别诚实的数字：Anthropic 在 2025 年 6 月公开过自家多智能体研究系统的实测，在内部研究评测上，Opus 4 当领队、Sonnet 4 当工人的组合，比单 Agent 的 Opus 4 高出了 90.2%。但同一篇文章紧接着就摊开了价格——多智能体系统大概要吃掉单轮对话 15 倍的 token，单 Agent 大概是 4 倍。</p>
       <p>这两个数一定要绑在一起读。90.2% 是人家内部研究评测的成绩，不是对所有业务的打包票；15 倍 token 则是为并行探索和多份上下文实打实掏出去的钱。要是你的任务压根没有并行空间，这笔钱就纯属打水漂。那些环环相扣的顺序推理，硬拆成多智能体反而更慢、更贵，还凭空多了一层汇总丢信息的风险。</p>
       <img
-        src={`${process.env.PUBLIC_URL}/multi-agent-guide-illustrations/02-cost-scale.png`}
+        src="/multi-agent-guide-illustrations/02-cost-scale.png"
         alt="天平左盘一枚奖牌、右盘堆满硬币压得翘起，小黑踮脚再添一枚"
         width="2048"
         height="1152"
@@ -191,7 +197,7 @@ export function PostMultiAgent() {
       <p>顺手补三条硬护栏，我手撕版里直接写死了，上框架也千万别省：第一，扇出上限，一个简单问题别让模型抽风派出去 10 个工人；第二，递归深度上限，只允许派生一层，防着工人自己又转包给二级工人；第三，汇总格式，工人只交结构化短摘要，别把几千字思考过程全倒回父上下文。</p>
       <p>说句实在话，多智能体线上最常见的死法，往往不是答错了，而是跑起来根本停不下来。</p>
       <img
-        src={`${process.env.PUBLIC_URL}/multi-agent-guide-illustrations/06-infographic-three-brakes.png`}
+        src="/multi-agent-guide-illustrations/06-infographic-three-brakes.png"
         alt="三道刹车：扇出上限、递归深度上限、汇总格式三个圆角信息框并排"
         width="2048"
         height="1152"
@@ -311,7 +317,7 @@ pipeline = SequentialAgent(name="pipeline",
     sub_agents=[research, writer])`}</code></pre>
       <p>ADK 这棵树有一条硬规矩：不允许在 Agent 层级画环。真要循环，乖乖用 <code>LoopAgent</code>，别让两个 Agent 互相指着踢皮球。这也是它和 LangGraph 最根本的分叉点——LangGraph 的图允许有环，灵活；ADK 的树砍掉了环，换回来的是流程永远可预测。另外生态上三张牌也挺实在：原生接 MCP 调外部工具、原生支持跨框架 Agent 通信协议 A2A，还有一键部署到 Vertex AI Agent Engine 的现成通道。</p>
       <img
-        src={`${process.env.PUBLIC_URL}/multi-agent-guide-illustrations/07-comparison-tree-vs-graph.png`}
+        src="/multi-agent-guide-illustrations/07-comparison-tree-vs-graph.png"
         alt="左右对照：左边 ADK 的树没有环，右边 LangGraph 的图可以绕回来"
         width="2048"
         height="1152"
@@ -331,7 +337,7 @@ pipeline = SequentialAgent(name="pipeline",
       <p>第二张，直接按你眼下最想要什么来对号入座：想走最短路径，选 OpenAI Agents SDK；想要流程最确定，选 Google ADK；想要图编排加检查点，选 LangGraph；想要团队分工一眼看懂，选 CrewAI；想要辩论与互相挑错，选 AutoGen；想要结构化文档流水线，选 MetaGPT。没有哪一个能通吃所有维度，因为它们从第一天起就在赌不同的权衡。</p>
       <p>第三张，顺手补两个特别值得读的参照物，因为它们回答了上面六个没展开的问题。一个是 <code>camel-ai/camel</code>（CAMEL），最早把角色扮演做成多智能体研究框架的项目——两个 Agent 一个扮用户、一个扮助手，用 inception 提示词互相出题、互相干活，重点在研究「Agent 之间怎么协作」本身，压根没奔着交付业务产品去。另一个是我自己在本地核查过的 <code>Eynzof/Hermes-CN-Core</code>：内核原生带着 <code>delegate_task</code>（单批并行派子 Agent）和 <code>agent_swarm</code>（按模板批量派生，上限 128 个），默认只放一层派生、最多 10 个并发，子 Agent 继承父 Agent 的 MCP 工具集，同时直接禁掉 <code>delegate_task</code> 等六个工具。你看，跟我手撕版里那三条安全线是同一套工程直觉，只是人家直接焊进了内核。</p>
       <img
-        src={`${process.env.PUBLIC_URL}/multi-agent-guide-illustrations/04-three-bricks.png`}
+        src="/multi-agent-guide-illustrations/04-three-bricks.png"
         alt="小黑把派活、隔离、汇总三块砖砌成一面小墙"
         width="2048"
         height="1152"

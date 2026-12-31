@@ -1,0 +1,25 @@
+---
+// 三个早期占位页。内容还很薄，保留原网址但不让搜索引擎收录；写完后可以改成正式页面。
+import Reader from '../layouts/Reader.astro';
+import { SiteHeader } from '../PostLayout';
+
+export const getStaticPaths = () => [
+  { params: { legacy: 'spotifyrecs' }, props: { title: 'Spotify 音乐推荐', image: '/spotifyapp.png', body: ['接上 Spotify API 写的小工具，拉取你平时循环最多的歌，按口味生成新推荐，顺手直接建好歌单。用 React、Tailwind 和 Spotify API 拼起来的。', '细节还在慢慢补。'] } },
+  { params: { legacy: 'mangaproject' }, props: { title: '漫画推荐项目（进行中）', body: ['拿 Python 爬虫攒了一套漫画库，标题、题材、评分都收在里面，然后照着 Spotify「每周发现」的思路做个网页应用，专门给你推可能对胃口的漫画。技术栈是 Python、Next.js、Supabase 加 Tailwind。', '还在打磨中，写好了再放链接。'] } },
+  { params: { legacy: 'interests' }, props: { title: '先留个位子', body: ['这块正在慢慢攒内容，写顺手了就放出来。', '施工中，过阵子再来看看。'] } },
+];
+
+const { title, body, image } = Astro.props;
+---
+<Reader path={`/${Astro.params.legacy}`} title={`${title} | shane wei`} description={body[0]} noindex>
+  <div class="editorial">
+    <div class="ed-page ed-home">
+      <SiteHeader />
+      <main class="ed-posts-index">
+        <h1>{title}</h1>
+        {image && <img src={image} alt={`${title}界面预览`} style="margin-bottom:1.5rem" />}
+        {body.map((text) => <p style="margin-bottom:1rem">{text}</p>)}
+      </main>
+    </div>
+  </div>
+</Reader>

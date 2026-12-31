@@ -145,16 +145,22 @@ if __name__ == "__main__":
   },
 ];
 
+export const meta = {
+  slug: 'langchain-long-short-term-memory',
+  directory: 'memory-rag',
+  title: "LangChain 的长期记忆和短期记忆，46 行代码跑通",
+  dek: "模型天生是失忆的。在新版 LangGraph 里，短期记忆交给 checkpointer 自动管，长期记忆靠 store 手动先查后写——不啃长文档，46 行代码加四句话直接看透。",
+  dateTime: "2026-11-19",
+  date: "2026 年 11 月 19 日",
+  readingTime: "约 7 分钟",
+  metaDescription: "新版 LangChain / LangGraph 的长期记忆和短期记忆到底怎么落代码？用 46 行 DeepSeek 示例拆清 checkpointer 与 store 的分工、先查后写、按 user_id 隔离，以及三个常见工程坑。",
+  link: { href: 'https://github.com/shengzhaowei/shanewei', label: '本站代码' },
+};
+
 export function PostLangchainMemory() {
   return (
     <PostLayout
-      title="LangChain 的长期记忆和短期记忆，46 行代码跑通"
-      dek="模型天生是失忆的。在新版 LangGraph 里，短期记忆交给 checkpointer 自动管，长期记忆靠 store 手动先查后写——不啃长文档，46 行代码加四句话直接看透。"
-      dateTime="2026-11-19"
-      date="2026 年 11 月 19 日"
-      readingTime="约 7 分钟"
-      metaDescription="新版 LangChain / LangGraph 的长期记忆和短期记忆到底怎么落代码？用 46 行 DeepSeek 示例拆清 checkpointer 与 store 的分工、先查后写、按 user_id 隔离，以及三个常见工程坑。"
-      link={{ href: 'https://github.com/shengzhaowei/shanewei', label: '本站代码' }}
+      {...meta}
       toc={TOC_ITEMS}
       references={REFERENCES}
       appendixSections={APPENDIX}
@@ -164,7 +170,7 @@ export function PostLangchainMemory() {
       <p>最后抠出来的东西一共 46 行，接的是真模型 DeepSeek 的 <code>deepseek-chat</code>。主流程就四句话：一个人先交代「我不吃香菜，喜欢吃辣」，同会话问一道川菜推荐，换个新会话再问，最后换个人再问。哪句记得住、哪句记不住、哪句该老老实实隔开，跑一遍全透明。</p>
 
       <img
-        src={`${process.env.PUBLIC_URL}/langchain-long-short-term-memory-illustrations/01-model-forgets.png`}
+        src="/langchain-long-short-term-memory-illustrations/01-model-forgets.png"
         alt="小黑推着黑板往前走，板上的字一边走一边掉"
         width="2276"
         height="1280"
@@ -206,7 +212,7 @@ graph = graph.compile(checkpointer=checkpointer, store=store)`}</code></pre>
       <p>这里得老实交代一句：demo 里用的 <code>InMemorySaver</code> 重启就丢，只配拿来跑着玩。真上生产得换成 Redis 的 checkpointer，机制一模一样，只是终于落盘了。上一篇我手写那个 360 行记忆系统时，工作记忆其实就是这份 <code>messages</code> 列表，进程一退就清空，底层道理完全是通的。</p>
 
       <img
-        src={`${process.env.PUBLIC_URL}/langchain-long-short-term-memory-illustrations/02-checkpointer-auto.png`}
+        src="/langchain-long-short-term-memory-illustrations/02-checkpointer-auto.png"
         alt="小黑每走一步，身后留下一个脚印，脚印变成卡片掉进身后的箱子"
         width="2276"
         height="1280"
@@ -241,7 +247,7 @@ if hits:
       <p>这里再坦白一处 demo 里的简化：内存版的 <code>InMemoryStore</code> 没挂向量模型，<code>search</code> 基本就是按命名空间把条目吐出来。等生产换成 Milvus 这类向量 store，<code>search</code> 才会真正按语义相似度挑出最相关的几条。现在库里统共就一条记忆，两种做法看着没啥两样，等记忆攒到几十上百条，高下立判。</p>
 
       <img
-        src={`${process.env.PUBLIC_URL}/langchain-long-short-term-memory-illustrations/03-store-manual.png`}
+        src="/langchain-long-short-term-memory-illustrations/03-store-manual.png"
         alt="小黑站在卡片盒前，一手翻旧卡片，一手写新卡片"
         width="2048"
         height="1152"
@@ -259,7 +265,7 @@ python memory_demo.py`}</code></pre>
       <p>还有一个小细节，跑的时候你可以顺便留意一下：如果不配 key 直接启动，程序会当场退出，明明白白告诉你先设 key。这是故意加上去的——报错信息本来就是给人看的，越早说人话越好，别等到真正调模型那一步才甩出一长串认证失败。</p>
 
       <img
-        src={`${process.env.PUBLIC_URL}/langchain-long-short-term-memory-illustrations/04-four-sentences.png`}
+        src="/langchain-long-short-term-memory-illustrations/04-four-sentences.png"
         alt="两格分镜，新会话里推荐的菜还是不放香菜，换个人之后推荐里有了香菜"
         width="2048"
         height="1152"

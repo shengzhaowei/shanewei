@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from '../../components/Link';
 import { PostLayout, Heading } from '../../PostLayout';
 
 const TOC_ITEMS = [
@@ -49,16 +49,22 @@ const APPENDIX = [
   },
 ];
 
+export const meta = {
+  slug: 'five-harness-comparison',
+  directory: 'harness-infra',
+  title: "五个 Harness 的机制对比：DSH、Pi、Codex、Claude Code、LangChain",
+  dek: "选 Agent 运行框架，最不该盯的是跑分，最该看的是机制。把五套框架的插件化、上下文、权限、子智能体和状态恢复摆在一起，取舍一眼就能看明白。",
+  dateTime: "2026-12-30",
+  date: "2026 年 12 月 30 日",
+  readingTime: "约 6 分钟",
+  metaDescription: "对比 DSH、Pi、Codex、Claude Code、LangChain 五个 Agent Harness 的底层机制，聊设计取舍不聊跑分，素材来自 learnagentai 的五门图解课。",
+  link: { href: 'https://www.learnagentai.top/', label: 'learnagentai 课程站' },
+};
+
 export function PostFiveHarnesses() {
   return (
     <PostLayout
-      title="五个 Harness 的机制对比：DSH、Pi、Codex、Claude Code、LangChain"
-      dek="选 Agent 运行框架，最不该盯的是跑分，最该看的是机制。把五套框架的插件化、上下文、权限、子智能体和状态恢复摆在一起，取舍一眼就能看明白。"
-      dateTime="2026-12-30"
-      date="2026 年 12 月 30 日"
-      readingTime="约 6 分钟"
-      metaDescription="对比 DSH、Pi、Codex、Claude Code、LangChain 五个 Agent Harness 的底层机制，聊设计取舍不聊跑分，素材来自 learnagentai 的五门图解课。"
-      link={{ href: 'https://www.learnagentai.top/', label: 'learnagentai 课程站' }}
+      {...meta}
       toc={TOC_ITEMS}
       references={REFERENCES}
       appendixSections={APPENDIX}

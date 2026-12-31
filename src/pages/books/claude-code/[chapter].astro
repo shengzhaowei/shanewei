@@ -1,0 +1,30 @@
+---
+import Reader from '../../../layouts/Reader.astro';
+import { ClaudeCodeBookChapter } from '../../../books/ClaudeCodeBook';
+import { ALL_CHAPTERS } from '../../../books/claudeCodeBookData';
+import { EBOOK, chapterDescription, chapterName } from '../../../lib/pages';
+import { SITE, absolute } from '../../../lib/site';
+import { PERSON_ID, breadcrumb } from '../../../lib/schema';
+
+export const getStaticPaths = () => ALL_CHAPTERS.map((chapter) => ({ params: { chapter: chapter.id }, props: { chapter } }));
+
+const { chapter } = Astro.props;
+const path = `${EBOOK.path}/${chapter.id}`;
+const description = chapterDescription(chapter);
+const schema = [
+  {
+    '@type': 'Chapter',
+    '@id': `${absolute(path)}#chapter`,
+    name: chapter.title,
+    description,
+    url: absolute(path),
+    inLanguage: SITE.lang,
+    author: { '@id': PERSON_ID },
+    isPartOf: { '@id': `${absolute(EBOOK.path)}#book` },
+  },
+  breadcrumb([EBOOK.title, EBOOK.path], [chapter.title, path]),
+];
+---
+<Reader path={path} title={`${chapterName(chapter)} · ${EBOOK.title}`} description={description} type="article" section={EBOOK.title} schema={schema}>
+  <ClaudeCodeBookChapter chapter={chapter} />
+</Reader>

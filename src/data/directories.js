@@ -1,0 +1,45 @@
+// 专栏目录。文章归属写在各篇 meta.directory 里，这里只放目录本身的信息。
+export const BLOG_DIRECTORIES = [
+  {
+    id: 'agent',
+    shortLabel: 'AI Agents',
+    eyebrow: 'DIRECTORY 01 · AI AGENTS',
+    name: 'AI Agents 工程落地与安全',
+    description: 'Demo 半小时就能拼一个，真正决定 Agent 能不能进生产环境的，是循环边界、权限锁死、MCP 安全与固定证据评测。',
+    illustration: '/editorial-illustrations/cat-agent-engineering.jpg',
+    illustrationAlt: '建筑制图工具、精密齿轮与护盾线条的手绘社论插画',
+  },
+  {
+    id: 'memory-rag',
+    shortLabel: '记忆与 RAG',
+    eyebrow: 'DIRECTORY 02 · MEMORY & RAG',
+    name: '记忆系统、RAG 与企业知识库',
+    description: '从把上下文窗口当缓存管，到 bge-m3 + Milvus 长期记忆、脏文档清洗与每句话都能溯源的可信知识库。',
+    illustration: '/editorial-illustrations/cat-memory-rag.jpg',
+    illustrationAlt: '拉开一格的木质图书馆卡片抽屉与索引卡片的手绘社论插画',
+  },
+  {
+    id: 'harness-infra',
+    shortLabel: 'AI Infra',
+    eyebrow: 'DIRECTORY 03 · AI INFRA & HARNESS',
+    name: 'AI Infra、Harness 机制与源码拆解',
+    description: '拆开 DSH、Pi、Codex、Claude Code、LangChain 这些智能体运行框架的底座，看清它们到底在管什么。',
+    illustration: '/editorial-illustrations/cat-harness-geo.jpg',
+    illustrationAlt: '光学棱镜折射光线落在卡片与微缩灯塔上的手绘社论插画',
+    callout: {
+      to: '/books/claude-code',
+      badge: '配套电子书',
+      title: '《Claude Code 源码精读》双轨电子书（12 章 + 附录）',
+      desc: '实战上手 4 章 + 源码精读 8 章，拆透 1,987 个文件、上下文压缩与三层门控机制。',
+    },
+  },
+  {
+    id: 'geo-product',
+    shortLabel: 'GEO 与产品',
+    eyebrow: 'DIRECTORY 04 · SEO / GEO & PRODUCTS',
+    name: 'SEO / GEO、AIGC 与产品复盘',
+    description: '当 AI 夹在读者和作者中间，内容怎么同时被搜索引擎找到、被 AI 引用，以及我做 Radar、Canvasphere 和个人站的复盘。',
+    illustration: '/editorial-illustrations/section-craftsail-book.jpg',
+    illustrationAlt: '纸船驶过海图等高线与指南针的手绘社论插画',
+  },
+];

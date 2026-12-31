@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from '../../components/Link';
 import { PostLayout, Heading } from '../../PostLayout';
 
 const TOC_ITEMS = [
@@ -47,16 +47,22 @@ const APPENDIX = [
   },
 ];
 
+export const meta = {
+  slug: 'canvasphere-canvas-retrospective',
+  directory: 'geo-product',
+  title: "Canvasphere 复盘：把 AIGC 做成一块画布",
+  dek: "在聊天框里生图、生视频总有种说不出的拧巴，所以我把它们搬上了一块能自由编排的画布。这篇聊为什么这么选，也老实交代踩过的坑。",
+  dateTime: "2026-12-30",
+  date: "2026 年 12 月 30 日",
+  readingTime: "约 6 分钟",
+  metaDescription: "Canvasphere 产品复盘：为什么画布形态更贴合 AIGC 的网状创作方式，节点、分支与中间结果复用怎么做，以及等待、成本可见性和结果管理的真实坑点。",
+  link: { href: 'https://canvasphere-three.vercel.app', label: '打开 Canvasphere' },
+};
+
 export function PostCanvasphere() {
   return (
     <PostLayout
-      title="Canvasphere 复盘：把 AIGC 做成一块画布"
-      dek="在聊天框里生图、生视频总有种说不出的拧巴，所以我把它们搬上了一块能自由编排的画布。这篇聊为什么这么选，也老实交代踩过的坑。"
-      dateTime="2026-12-30"
-      date="2026 年 12 月 30 日"
-      readingTime="约 6 分钟"
-      metaDescription="Canvasphere 产品复盘：为什么画布形态更贴合 AIGC 的网状创作方式，节点、分支与中间结果复用怎么做，以及等待、成本可见性和结果管理的真实坑点。"
-      link={{ href: 'https://canvasphere-three.vercel.app', label: '打开 Canvasphere' }}
+      {...meta}
       toc={TOC_ITEMS}
       references={REFERENCES}
       appendixSections={APPENDIX}

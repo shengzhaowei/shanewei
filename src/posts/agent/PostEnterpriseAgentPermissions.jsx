@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from '../../components/Link';
 import { PostLayout, Heading } from '../../PostLayout';
 
 const TOC_ITEMS = [
@@ -57,16 +57,22 @@ const APPENDIX = [
   },
 ];
 
+export const meta = {
+  slug: 'enterprise-agent-permissions',
+  directory: 'agent',
+  title: "讲透企业级 Agent 权限落地：从提示词防越权，到数据库引擎硬锁死",
+  dek: "让 Agent 答出问题很容易，让它只答这个人有权知道的问题，才是企业落地真正的分水岭。",
+  dateTime: "2026-12-29",
+  date: "2026 年 12 月 29 日",
+  readingTime: "约 6 分钟",
+  metaDescription: "企业级 Agent 权限不能只靠提示词：从接身份源、分清部门与角色，到数据层行级过滤、工具调用审计、评测与回滚的一手落地经验。",
+  link: { href: 'https://x.com/szw666888', label: '在 X 上找到我' },
+};
+
 export function PostEnterpriseAgentPermissions() {
   return (
     <PostLayout
-      title="讲透企业级 Agent 权限落地：从提示词防越权，到数据库引擎硬锁死"
-      dek="让 Agent 答出问题很容易，让它只答这个人有权知道的问题，才是企业落地真正的分水岭。"
-      dateTime="2026-12-29"
-      date="2026 年 12 月 29 日"
-      readingTime="约 6 分钟"
-      metaDescription="企业级 Agent 权限不能只靠提示词：从接身份源、分清部门与角色，到数据层行级过滤、工具调用审计、评测与回滚的一手落地经验。"
-      link={{ href: 'https://x.com/szw666888', label: '在 X 上找到我' }}
+      {...meta}
       toc={TOC_ITEMS}
       references={REFERENCES}
       appendixSections={APPENDIX}

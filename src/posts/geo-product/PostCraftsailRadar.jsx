@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from '../../components/Link';
 import { PostLayout, Heading } from '../../PostLayout';
 
 const TOC_ITEMS = [
@@ -56,16 +56,22 @@ const APPENDIX = [
   },
 ];
 
+export const meta = {
+  slug: 'craftsail-radar-breakout-posts',
+  directory: 'geo-product',
+  title: "在别人之前发现爆款帖子：为什么要看倍数，不看大号",
+  dek: "一条帖子值不值得拆，别先看它拿了多少赞，先看它高出作者平时多少倍。这也是我做 Craftsail Radar 的全部起点。",
+  dateTime: "2026-12-29",
+  date: "2026 年 12 月 29 日",
+  readingTime: "约 6 分钟",
+  metaDescription: "为什么判断爆款要看帖子相对作者中位数的倍数，而不是大号的绝对点赞数，以及 Craftsail Radar 怎么把发现异常爆款和起草做成顺手的工作流。",
+  link: { href: 'https://craftsail.com/', label: 'Craftsail 官网' },
+};
+
 export function PostCraftsailRadar() {
   return (
     <PostLayout
-      title="在别人之前发现爆款帖子：为什么要看倍数，不看大号"
-      dek="一条帖子值不值得拆，别先看它拿了多少赞，先看它高出作者平时多少倍。这也是我做 Craftsail Radar 的全部起点。"
-      dateTime="2026-12-29"
-      date="2026 年 12 月 29 日"
-      readingTime="约 6 分钟"
-      metaDescription="为什么判断爆款要看帖子相对作者中位数的倍数，而不是大号的绝对点赞数，以及 Craftsail Radar 怎么把发现异常爆款和起草做成顺手的工作流。"
-      link={{ href: 'https://craftsail.com/', label: 'Craftsail 官网' }}
+      {...meta}
       toc={TOC_ITEMS}
       references={REFERENCES}
       appendixSections={APPENDIX}

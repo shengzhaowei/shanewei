@@ -119,16 +119,22 @@ def search(self, query, limit=3, exclude_session_id=""):
   },
 ];
 
+export const meta = {
+  slug: 'agent-memory-implementation',
+  directory: 'memory-rag',
+  title: "Agent 是怎么记住你的",
+  dek: "关掉终端吃了个饭，回来它就不认识我了。干脆花一个下午手写 360 行最小记忆系统，再顺手拆了五家主流 harness，看它们到底怎么记人。",
+  dateTime: "2026-11-17",
+  date: "2026 年 11 月 17 日",
+  readingTime: "约 9 分钟",
+  metaDescription: "关掉终端再打开，Agent 就不认识你了。用 360 行代码手写一个最小记忆系统，再对照 Claude Code、Codex、LangGraph、Google ADK、CrewAI 五家 harness 与 Hermes，讲清跨会话记忆的设计与三个真踩过的工程坑。",
+  link: { href: 'https://github.com/shengzhaowei/shanewei', label: '本站代码' },
+};
+
 export function PostAgentMemory() {
   return (
     <PostLayout
-      title="Agent 是怎么记住你的"
-      dek="关掉终端吃了个饭，回来它就不认识我了。干脆花一个下午手写 360 行最小记忆系统，再顺手拆了五家主流 harness，看它们到底怎么记人。"
-      dateTime="2026-11-17"
-      date="2026 年 11 月 17 日"
-      readingTime="约 9 分钟"
-      metaDescription="关掉终端再打开，Agent 就不认识你了。用 360 行代码手写一个最小记忆系统，再对照 Claude Code、Codex、LangGraph、Google ADK、CrewAI 五家 harness 与 Hermes，讲清跨会话记忆的设计与三个真踩过的工程坑。"
-      link={{ href: 'https://github.com/shengzhaowei/shanewei', label: '本站代码' }}
+      {...meta}
       toc={TOC_ITEMS}
       references={REFERENCES}
       appendixSections={APPENDIX}
@@ -139,7 +145,7 @@ export function PostAgentMemory() {
       <p>那一下还挺打脸的。之前写 100 行 Agent 的时候，我还挺得意地甩过一句：「记忆就是消息历史。」放在单会话里这话确实没错，可终端一关、进程一退，消息历史跟着一起没了。没办法，老老实实从头捋一遍——到底什么才算记住？</p>
 
       <img
-        src={`${process.env.PUBLIC_URL}/agent-memory-implementation-illustrations/03-blackboard-eraser.png`}
+        src="/agent-memory-implementation-illustrations/03-blackboard-eraser.png"
         alt="小黑拿着大黑板擦擦掉刚写好的字，关掉就没了"
         width="2048"
         height="1152"
@@ -160,7 +166,7 @@ export function PostAgentMemory() {
       <p>你看出来没有？这三样的脾气其实是拧着的。画像和事实要精简，原话要完整；精简的可以每次开局都读，完整的只能现搜现读。很多记忆系统越做越笨，根子就在这儿：把原话当画像塞进启动提示词，上下文窗口三两下就爆了；反过来把画像当原话存，只留一句干巴巴的摘要，关键细节丢光了，你一问它就抓瞎。我的办法很土——分开存，让「每次都读」和「现搜现读」各花各的预算。</p>
 
       <img
-        src={`${process.env.PUBLIC_URL}/agent-memory-implementation-illustrations/01-three-drawers.png`}
+        src="/agent-memory-implementation-illustrations/01-three-drawers.png"
         alt="三层抽屉柜，上层画像卡、中层笔记本、下层挂锁加原话纸叠，小黑把纸条推进中层抽屉"
         width="2048"
         height="1152"
@@ -172,7 +178,7 @@ export function PostAgentMemory() {
       <p>桌面上只能摊开当下正在用的几张纸，重要的写进笔记本收好，下次要用了再翻出来放到桌面上。桌面就是模型此刻能看见的东西——系统提示词、本轮对话、工具返回的结果。它活在内存里，进程一退就没，塞满了还得截断，而且越长越贵、越跑越慢。笔记本则躺在磁盘或者数据库里，关掉再打开照样在，可以写得很厚，但模型不会替你自动从头翻到尾。</p>
       <p>所以记忆和上下文之间不是一条单行道。记忆必须进上下文，才算「想起来」；上下文必须落成记忆，才算「记住」，留着下一轮再进上下文。只写不读，那是死档；只读不写，那是旧报纸。写和读咬在一起，才转成一个活的圈。</p>
       <img
-        src={`${process.env.PUBLIC_URL}/agent-memory-implementation-illustrations/06-flowchart-write-read-cart.png`}
+        src="/agent-memory-implementation-illustrations/06-flowchart-write-read-cart.png"
         alt="写读循环流程图：写进记忆、读出进上下文、再写，三步成圈"
         width="2048"
         height="1152"
@@ -184,7 +190,7 @@ export function PostAgentMemory() {
       <p>心里有数之后，我就动手撸了个最小版本。整套项目只有一个文件，约 360 行，依赖只有标准库加 openai。跑法跟之前那篇 100 行 Agent 一模一样：手里没 Key 就先跑 <code>--mock</code> 走通流程，有 Key 再切到 DeepSeek 的 deepseek-chat。记忆分层照着上面那三层，基本上是把 Hermes 的做法缩成了一个玩具版。</p>
 
       <img
-        src={`${process.env.PUBLIC_URL}/agent-memory-implementation-illustrations/04-three-story-house.png`}
+        src="/agent-memory-implementation-illustrations/04-three-story-house.png"
         alt="小黑背着纸条爬三层小楼的楼梯，L1、L2、L3 各一层"
         width="2048"
         height="1152"
@@ -205,7 +211,7 @@ export function PostAgentMemory() {
       <p>自己写完最小版再回头翻各家框架文档，感觉完全不一样了——你能一眼看出每家在同一个问题上到底舍了什么、要了什么。把五家摊开看，其实就分两派：文件派启动时全量读，数据库派用的时候现搜。先看图。</p>
 
       <img
-        src={`${process.env.PUBLIC_URL}/agent-memory-implementation-illustrations/05-two-bookshops.png`}
+        src="/agent-memory-implementation-illustrations/05-two-bookshops.png"
         alt="左边小黑把整架书搬上桌，右边小黑只抽一本，文件派和数据库派"
         width="2048"
         height="1152"
@@ -265,7 +271,7 @@ export function PostAgentMemory() {
       <p>你看，这三个坑表面上八竿子打不着，毛病却全出在 harness 这边。模型再聪明，也救不了把问句当事实落盘的提取、撞了号的会话 ID、以及被查询自己污染掉的检索。说到底，记忆系统的质量，一大半都卡在这些看着琐碎的工程细节里。</p>
 
       <img
-        src={`${process.env.PUBLIC_URL}/agent-memory-implementation-illustrations/02-three-pipes.png`}
+        src="/agent-memory-implementation-illustrations/02-three-pipes.png"
         alt="三根漏水的水管，小黑蹲着用大扳手拧中间接头"
         width="2048"
         height="1152"
@@ -277,7 +283,7 @@ export function PostAgentMemory() {
       <p>第二，现在是模型在对话轮内自己决定记不记，其实每轮结束后补一次 LLM 抽取会更顺手，自动把这轮对话提炼一两条写进 MEMORY.md，抽取往后移，顺便还能省掉当轮的响应延迟。第三，遗忘机制也得升级——给记忆加上过期时间和重要性打分，满了优先清掉不重要的。最小版那个 2000 字上限，是我故意钉死的硬护栏，真到了生产环境，得换成软遗忘。</p>
       <p>但不管外面怎么换工具、加索引，底下那个圈其实不用动：上下文长出记忆，记忆再回到上下文。接下来我打算先动检索，把 <code>session_search</code> 换成向量检索跑一遍，再看看把抽取后移之后，每轮到底能省下多少延迟。</p>
       <img
-        src={`${process.env.PUBLIC_URL}/agent-memory-implementation-illustrations/07-infographic-next-three-steps.png`}
+        src="/agent-memory-implementation-illustrations/07-infographic-next-three-steps.png"
         alt="下一步三件事：向量检索、抽取后移、软遗忘三个圆角信息框并排"
         width="2048"
         height="1152"

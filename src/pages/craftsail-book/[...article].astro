@@ -1,0 +1,24 @@
+---
+import Reader from '../../layouts/Reader.astro';
+import { CraftsailBookArticle } from '../../craftsail-book/CraftsailBookPage';
+import { ALL_CRAFTSAIL_ARTICLES } from '../../craftsail-book/catalog';
+import { HANDBOOK } from '../../lib/pages';
+import { article as articleSchema, breadcrumb } from '../../lib/schema';
+
+export const getStaticPaths = () =>
+  ALL_CRAFTSAIL_ARTICLES.map((article) => ({ params: { article: `${article.category}/${article.slug}` }, props: { article } }));
+
+const { article } = Astro.props;
+const { title, summary: description, categoryName: section } = article;
+const path = `${HANDBOOK.path}/${article.category}/${article.slug}`;
+const schema = [
+  articleSchema('Article', {
+    path, title, description, section,
+    isBasedOn: `https://github.com/craftsail/craftsail-book/blob/main/${encodeURI(article.sourcePath)}`,
+  }),
+  breadcrumb([HANDBOOK.title, HANDBOOK.path], [title, path]),
+];
+---
+<Reader path={path} title={`${title} · ${HANDBOOK.title}`} description={description} type="article" section={section} schema={schema}>
+  <CraftsailBookArticle article={article} />
+</Reader>

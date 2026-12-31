@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from '../../components/Link';
 import { PostLayout, Heading } from '../../PostLayout';
 
 const TOC_ITEMS = [
@@ -47,15 +47,21 @@ const APPENDIX = [
   },
 ];
 
+export const meta = {
+  slug: 'citable-knowledge-answers',
+  directory: 'memory-rag',
+  title: "回答有据可查：让知识库的每句话都能溯源",
+  dek: "企业知识库最怕的不是答不上来，而是答得太顺、却说不清哪句是真的。把引用标注、证据链、拒答和对齐检查这四件事做实，用户才敢真拿答案去干活。",
+  dateTime: "2026-12-30",
+  date: "2026 年 12 月 30 日",
+  readingTime: "约 6 分钟",
+  metaDescription: "企业知识库可信问答的落地方法：就近引用标注、完整证据链、系统级拒答机制与答案原文对齐检查。",
+};
+
 export function PostCitableAnswers() {
   return (
     <PostLayout
-      title="回答有据可查：让知识库的每句话都能溯源"
-      dek="企业知识库最怕的不是答不上来，而是答得太顺、却说不清哪句是真的。把引用标注、证据链、拒答和对齐检查这四件事做实，用户才敢真拿答案去干活。"
-      dateTime="2026-12-30"
-      date="2026 年 12 月 30 日"
-      readingTime="约 6 分钟"
-      metaDescription="企业知识库可信问答的落地方法：就近引用标注、完整证据链、系统级拒答机制与答案原文对齐检查。"
+      {...meta}
       toc={TOC_ITEMS}
       references={REFERENCES}
       appendixSections={APPENDIX}

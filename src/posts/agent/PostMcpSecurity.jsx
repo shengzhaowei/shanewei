@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from '../../components/Link';
 import { PostLayout, Heading } from '../../PostLayout';
 
 const TOC_ITEMS = [
@@ -49,16 +49,22 @@ const APPENDIX = [
   },
 ];
 
+export const meta = {
+  slug: 'mcp-tool-security',
+  directory: 'agent',
+  title: "MCP 工具链的安全设计：工具不是越多越好",
+  dek: "MCP 让给 Agent 接工具变得像插插座一样顺手，但安全设计的成本一分没降。工具是权力，接线之前，先想清楚怎么分级、怎么校验、怎么留痕。",
+  dateTime: "2026-12-30",
+  date: "2026 年 12 月 30 日",
+  readingTime: "约 6 分钟",
+  metaDescription: "MCP 工具链安全设计实战：工具注册与最小权限、服务端入参校验、读写分级、高风险写操作确认与审计，以及工具描述的提示注入防御。",
+  link: { href: 'https://modelcontextprotocol.io/', label: 'MCP 官网' },
+};
+
 export function PostMcpSecurity() {
   return (
     <PostLayout
-      title="MCP 工具链的安全设计：工具不是越多越好"
-      dek="MCP 让给 Agent 接工具变得像插插座一样顺手，但安全设计的成本一分没降。工具是权力，接线之前，先想清楚怎么分级、怎么校验、怎么留痕。"
-      dateTime="2026-12-30"
-      date="2026 年 12 月 30 日"
-      readingTime="约 6 分钟"
-      metaDescription="MCP 工具链安全设计实战：工具注册与最小权限、服务端入参校验、读写分级、高风险写操作确认与审计，以及工具描述的提示注入防御。"
-      link={{ href: 'https://modelcontextprotocol.io/', label: 'MCP 官网' }}
+      {...meta}
       toc={TOC_ITEMS}
       references={REFERENCES}
       appendixSections={APPENDIX}

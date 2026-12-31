@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from '../../components/Link';
 import { PostLayout, Heading } from '../../PostLayout';
 
 const TOC_ITEMS = [
@@ -50,16 +50,22 @@ const APPENDIX = [
   },
 ];
 
+export const meta = {
+  slug: 'learnagentai-dsh-harness',
+  directory: 'harness-infra',
+  title: "把一百万行源码做成一包卡片：图解 DSH 与 learnagentai 的做法",
+  dek: "大型源码啃不进去，很多时候不是因为代码多难，而是连门把手都找不到。我把约一百万行的 DeepSeek Harness 拆成了一包可以撕开的卡片。",
+  dateTime: "2026-12-29",
+  date: "2026 年 12 月 29 日",
+  readingTime: "约 5 分钟",
+  metaDescription: "learnagentai.top 如何将约一百万行的 DeepSeek Harness 源码拆成 5 章 15 课、五张 Harness 对比卡与约 680 行迷你复刻，以及啃大型开源源码的实用方法。",
+  link: { href: 'https://www.learnagentai.top/', label: 'learnagentai.top' },
+};
+
 export function PostLearnAgentAi() {
   return (
     <PostLayout
-      title="把一百万行源码做成一包卡片：图解 DSH 与 learnagentai 的做法"
-      dek="大型源码啃不进去，很多时候不是因为代码多难，而是连门把手都找不到。我把约一百万行的 DeepSeek Harness 拆成了一包可以撕开的卡片。"
-      dateTime="2026-12-29"
-      date="2026 年 12 月 29 日"
-      readingTime="约 5 分钟"
-      metaDescription="learnagentai.top 如何将约一百万行的 DeepSeek Harness 源码拆成 5 章 15 课、五张 Harness 对比卡与约 680 行迷你复刻，以及啃大型开源源码的实用方法。"
-      link={{ href: 'https://www.learnagentai.top/', label: 'learnagentai.top' }}
+      {...meta}
       toc={TOC_ITEMS}
       references={REFERENCES}
       appendixSections={APPENDIX}

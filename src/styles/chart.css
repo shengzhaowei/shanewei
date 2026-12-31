@@ -1,0 +1,524 @@
+/* 首页海图。
+   默认是一页普通目录；html.sailing（浏览器支持 WebGL2 时由首屏脚本加上）才切到航行模式。
+   配色取自真实海图：浅水蓝、陆地黄、潮间带绿，航线和罗经花用洋红。 */
+
+@font-face {
+  font-family: "Chart Serif";
+  font-weight: 900;
+  font-display: swap;
+  src: url("../assets/fonts/chart-serif.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Chart Sans";
+  font-weight: 800;
+  font-display: swap;
+  src: url("../assets/fonts/chart-sans.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Chart Numerals";
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../assets/fonts/chart-num.woff2") format("woff2");
+}
+
+:root {
+  --ink: #1d2430;
+  --magenta: #b3187c;
+  --sea: #dcecef;
+  --shoal: #8ec8e4;
+  --land: #f4cf5e;
+  --sheet: #fffef9;
+  --edge: clamp(1rem, 2.6vw, 2.4rem);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --serif: "Chart Serif", "Songti SC", "SimSun", serif;
+  --heavy: "Chart Sans", "PingFang SC", "Microsoft YaHei", sans-serif;
+  color-scheme: light;
+}
+
+body {
+  background: var(--sheet);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  line-height: 1.65;
+}
+
+:is(a, button):focus-visible {
+  outline: 3px solid var(--magenta);
+  outline-offset: 3px;
+}
+
+/* ---------- 目录模式（默认） ---------- */
+
+.sea,
+#labels,
+#ports,
+#sheet,
+#open-index,
+#close-index {
+  display: none;
+}
+
+#title,
+#nav,
+#index {
+  max-width: 78rem;
+  margin: 0 auto;
+  padding: 0 var(--edge);
+}
+
+#title {
+  padding-top: 3.5rem;
+}
+
+#title h1 {
+  font-family: var(--serif);
+  font-weight: 900;
+  font-size: clamp(2.1rem, 3.7vw, 3.5rem);
+  line-height: 1.14;
+}
+
+#title p {
+  max-width: 30rem;
+  margin-top: 0.8rem;
+}
+
+#nav {
+  display: flex;
+  gap: 1.3rem;
+  margin-top: 1.4rem;
+  font-weight: 600;
+}
+
+#nav :is(a, button) {
+  padding: 0.1rem 0;
+  border-bottom: 2px solid var(--magenta);
+}
+
+#nav :is(a, button):hover {
+  color: var(--magenta);
+}
+
+#index {
+  padding-block: 3rem 5rem;
+}
+
+#index:focus {
+  outline: none;
+}
+
+#index h2 {
+  font-family: var(--serif);
+  font-weight: 900;
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  line-height: 1.2;
+}
+
+#index .columns {
+  columns: 3 19rem;
+  column-gap: 3rem;
+  margin-top: 1.6rem;
+}
+
+#index section {
+  margin-bottom: 2.2rem;
+}
+
+#index h3 {
+  break-after: avoid;
+  padding-bottom: 0.4rem;
+  border-bottom: 1.5px solid var(--ink);
+  font-family: var(--heavy);
+  font-weight: 800;
+  font-size: 1.2rem;
+}
+
+#index section > p {
+  break-after: avoid;
+  margin: 0.5rem 0 0.3rem;
+  font-size: 0.92rem;
+  color: #56606c;
+}
+
+#index li a {
+  display: flex;
+  gap: 0.6rem;
+  padding: 0.32rem 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+#index a:hover {
+  color: var(--magenta);
+}
+
+/* 灯标：海图上标注灯塔的洋红水滴 */
+#index li a::before,
+#sheet li a::before {
+  content: "";
+  flex: none;
+  width: 0.62rem;
+  height: 1rem;
+  margin-top: 0.22rem;
+  background: var(--magenta);
+  clip-path: polygon(50% 100%, 0 25%, 18% 0, 82% 0, 100% 25%);
+  opacity: 0.35;
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+/* ---------- 航行模式 ---------- */
+
+.sailing,
+.sailing body {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: var(--sea);
+}
+
+.sailing .sea {
+  display: block;
+  position: fixed;
+  inset: 0;
+  background: var(--wide) center / auto 100%; /* 和三维镜头一样按高度缩放，淡入时不跳 */
+}
+
+.sailing #chart {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  touch-action: none;
+  cursor: crosshair;
+  transition: opacity 0.5s;
+}
+
+.sailing #chart.ready {
+  opacity: 1;
+}
+
+.sailing #labels {
+  display: block;
+}
+
+.label {
+  position: fixed;
+  left: 0;
+  top: 0;
+  visibility: hidden;
+  white-space: nowrap;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.label button {
+  padding: 0.2rem 0.4rem;
+  font-family: var(--heavy);
+  font-weight: 800;
+  font-size: clamp(1rem, 1.5vw, 1.45rem);
+  line-height: 1.2;
+  text-shadow: 0 0 6px var(--land), 0 0 6px var(--land), 0 0 14px var(--land);
+  pointer-events: auto;
+}
+
+.label button:hover {
+  color: var(--magenta);
+}
+
+.label.buoy {
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-shadow: 0 0 4px var(--sea), 0 0 4px var(--sea), 0 0 8px #fff;
+}
+
+.label.hint {
+  z-index: 2;
+  padding: 0.35rem 1.1rem;
+  border: 1.5px solid var(--magenta);
+  background: var(--sheet);
+  color: var(--magenta);
+  font-family: var(--serif);
+  font-weight: 900;
+  transition: opacity 0.6s;
+}
+
+.label.hint.gone {
+  opacity: 0;
+}
+
+.label.tip {
+  z-index: 3;
+  max-width: min(22rem, 80vw);
+  padding: 0.4rem 0.8rem;
+  border: 1.5px solid var(--ink);
+  background: var(--sheet);
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.45;
+  white-space: normal;
+}
+
+/* 图签和卡片都是双线框，和纸质海图的标题栏一致 */
+.sailing :is(#title, #sheet) {
+  position: fixed;
+  border: 1.5px solid var(--ink);
+  outline: 1.5px solid var(--ink);
+  outline-offset: 4px;
+  background: var(--sheet);
+}
+
+.sailing #title {
+  z-index: 3;
+  left: var(--edge);
+  top: var(--edge);
+  max-width: min(27rem, calc(100vw - 2 * var(--edge)));
+  margin: 0;
+  padding: 1.5rem 1.8rem 1.4rem;
+  overflow: hidden;
+  transition: padding 0.6s var(--ease);
+}
+
+.sailing #title h1 {
+  transition: font-size 0.6s var(--ease);
+}
+
+.sailing #title p {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows 0.6s var(--ease), margin 0.6s;
+}
+
+#title p span {
+  overflow: hidden;
+}
+
+.sailing #title.small {
+  padding: 0.55rem 1rem;
+}
+
+.sailing #title.small h1 {
+  font-size: 1.15rem;
+  white-space: nowrap;
+}
+
+.sailing #title.small br {
+  display: none;
+}
+
+.sailing #title.small p {
+  grid-template-rows: 0fr;
+  width: 0;
+  height: 0;
+  margin-top: 0;
+}
+
+.sailing #nav {
+  position: fixed;
+  z-index: 4;
+  right: var(--edge);
+  top: var(--edge);
+  max-width: none;
+  margin: 0;
+  padding: 0.35rem 0.9rem;
+  background: color-mix(in srgb, var(--sheet) 86%, transparent);
+}
+
+.sailing #open-index {
+  display: block;
+}
+
+.sailing #ports {
+  display: flex;
+  position: fixed;
+  z-index: 4;
+  left: 50%;
+  bottom: 1.5rem;
+  max-width: calc(100vw - 1.6rem);
+  overflow-x: auto;
+  border: 1.5px solid var(--ink);
+  background: var(--sheet);
+  scrollbar-width: none;
+  transform: translateX(-50%);
+}
+
+#ports button {
+  padding: 0.65rem 1.15rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+#ports button + button {
+  border-left: 1.5px solid var(--ink);
+}
+
+#ports button:focus-visible {
+  outline-offset: -4px;
+}
+
+#ports button:hover {
+  background: var(--shoal);
+}
+
+#ports button[aria-pressed="true"] {
+  background: var(--land);
+}
+
+.sailing #sheet {
+  display: block;
+  z-index: 5;
+  right: var(--edge);
+  top: 50%;
+  width: min(25.5rem, calc(100vw - 1.6rem));
+  max-height: min(74vh, 42rem);
+  overflow: auto;
+  padding: 1.5rem 1.6rem 1.2rem;
+  visibility: hidden;
+  transform: translate(calc(100% + 4rem), -50%) rotate(3deg);
+  transition: transform 0.7s var(--ease), visibility 0s 0.7s;
+}
+
+.sailing #sheet.open {
+  visibility: visible;
+  transform: translate(0, -50%);
+  transition: transform 0.7s var(--ease);
+}
+
+#sheet h2 {
+  font-family: var(--heavy);
+  font-weight: 800;
+  font-size: 1.5rem;
+  line-height: 1.25;
+}
+
+#sheet h2 a:hover {
+  color: var(--magenta);
+}
+
+#sheet > p {
+  margin: 0.6rem 0 1rem;
+  font-size: 0.95rem;
+}
+
+#sheet li a {
+  display: flex;
+  gap: 0.7rem;
+  padding: 0.6rem 0;
+  border-top: 1px solid #1d243033;
+  font-size: 0.97rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+#sheet li a:is(:hover, :focus-visible) {
+  color: var(--magenta);
+}
+
+#sheet li a:is(:hover, :focus-visible)::before {
+  opacity: 1;
+  transform: scale(1.35);
+}
+
+.sailing #index {
+  --from: calc(100% - 5rem) 2.4rem;
+  position: fixed;
+  z-index: 10;
+  inset: 0;
+  max-width: none;
+  padding: clamp(1.4rem, 5vw, 4.5rem);
+  overflow: auto;
+  background: var(--sheet);
+  visibility: hidden;
+  clip-path: circle(0 at var(--from));
+  transition: clip-path 0.8s var(--ease), visibility 0s 0.8s;
+}
+
+.sailing #index.open {
+  visibility: visible;
+  clip-path: circle(150% at var(--from));
+  transition: clip-path 0.9s var(--ease);
+}
+
+.sailing #close-index {
+  display: block;
+  position: fixed;
+  right: var(--edge);
+  top: var(--edge);
+  padding: 0.35rem 0.9rem;
+  border: 1.5px solid var(--magenta);
+  background: var(--sheet);
+  font-weight: 600;
+}
+
+/* 屏幕比海报还宽时才铺满 */
+@media (min-aspect-ratio: 11/5), (max-width: 820px) and (min-aspect-ratio: 3/4) {
+  .sailing .sea {
+    background-size: cover;
+  }
+}
+
+@media (max-width: 820px) {
+  .sailing .sea {
+    background-image: var(--tall);
+  }
+
+  .sailing #title {
+    padding: 1.1rem 1.2rem;
+  }
+
+  .sailing #title p {
+    font-size: 0.95rem;
+  }
+
+  .sailing #nav {
+    top: auto;
+    right: 0.8rem;
+    bottom: 4.9rem;
+    gap: 1rem;
+    font-size: 0.9rem;
+  }
+
+  .sailing #ports {
+    left: 0.8rem;
+    right: 0.8rem;
+    bottom: 0.9rem;
+    transform: none;
+  }
+
+  #ports button {
+    padding: 0.6rem 0.72rem;
+  }
+
+  .sailing #sheet {
+    top: auto;
+    left: 0.9rem;
+    right: 0.9rem;
+    bottom: 8rem;
+    width: auto;
+    max-height: 42vh;
+    transform: translateY(140%) rotate(2deg);
+  }
+
+  .sailing #sheet.open {
+    transform: none;
+  }
+
+  #sheet h2 {
+    font-size: 1.25rem;
+  }
+
+  .sailing #index {
+    padding-top: 4.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0.01s !important;
+    transition-delay: 0s !important;
+  }
+}

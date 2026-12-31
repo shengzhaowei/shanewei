@@ -134,16 +134,22 @@ for hit in res[0]:
   },
 ];
 
+export const meta = {
+  slug: 'bge-m3-milvus-long-term-memory',
+  directory: 'memory-rag',
+  title: "给 Agent 装上长期记忆：bge-m3 向量加 Milvus，跑一遍就明白",
+  dek: "上一篇把长期记忆存在了内存里，重启就忘。这篇来点真的：bge-m3 编码，Milvus 存检索，再手写一个 MilvusStore 接进 LangGraph，让 Agent 真正按意思记住你。",
+  dateTime: "2026-11-20",
+  date: "2026 年 11 月 20 日",
+  readingTime: "约 9 分钟",
+  metaDescription: "bge-m3 把句子变成 1024 维向量，Milvus 按余弦相似度查回最相关的记忆，再手写一个 MilvusStore 接进 LangGraph。附完整 demo 与验证清单。",
+  link: { href: 'https://github.com/shengzhaowei/shanewei', label: '本站代码' },
+};
+
 export function PostBgeMilvusMemory() {
   return (
     <PostLayout
-      title="给 Agent 装上长期记忆：bge-m3 向量加 Milvus，跑一遍就明白"
-      dek="上一篇把长期记忆存在了内存里，重启就忘。这篇来点真的：bge-m3 编码，Milvus 存检索，再手写一个 MilvusStore 接进 LangGraph，让 Agent 真正按意思记住你。"
-      dateTime="2026-11-20"
-      date="2026 年 11 月 20 日"
-      readingTime="约 9 分钟"
-      metaDescription="bge-m3 把句子变成 1024 维向量，Milvus 按余弦相似度查回最相关的记忆，再手写一个 MilvusStore 接进 LangGraph。附完整 demo 与验证清单。"
-      link={{ href: 'https://github.com/shengzhaowei/shanewei', label: '本站代码' }}
+      {...meta}
       toc={TOC_ITEMS}
       references={REFERENCES}
       appendixSections={APPENDIX}
@@ -168,7 +174,7 @@ export function PostBgeMilvusMemory() {
 print(vecs.shape)  # (5, 1024)`}</code></pre>
 
       <img
-        src={`${process.env.PUBLIC_URL}/bge-m3-milvus-long-term-memory-illustrations/01-vector-angle.png`}
+        src="/bge-m3-milvus-long-term-memory-illustrations/01-vector-angle.png"
         alt="小黑举着量角器量两个箭头之间的夹角，意思近的夹角小，意思远的指向另一边"
         width="2276"
         height="1280"
@@ -182,7 +188,7 @@ print(vecs.shape)  # (5, 1024)`}</code></pre>
       <Heading id="umap">先看一眼，意思近的聚在一起</Heading>
       <p>1024 维的空间，人脑根本想象不出来。为了亲眼看看模型到底有没有「听懂」这些话，我用 UMAP 把向量硬压到了二维平面上，画了张实测图。横轴纵轴没什么物理单位，只看一件事：谁跟谁挨着。</p>
       <img
-        src={`${process.env.PUBLIC_URL}/bge-m3-milvus-long-term-memory-illustrations/umap-projection.png`}
+        src="/bge-m3-milvus-long-term-memory-illustrations/umap-projection.png"
         alt="bge-m3 语义空间 UMAP 二维投影，四类句子各聚一堆，查询句以黑星落在医疗类旁边"
         width="1066"
         height="735"
@@ -195,7 +201,7 @@ print(vecs.shape)  # (5, 1024)`}</code></pre>
       <p>当然，这里得泼一盆冷水，别把 UMAP 图当成最终裁判。把 1024 维强行拍扁成 2 维，路上肯定会丢信息。图上看着贴得最近的两点，回到 1024 维里未必排第一。这张图真正的价值，是帮你建立直觉和信心——意思相近的东西确实聚在了一起，至于谁排第一谁排第二，还得老老实实交给 Milvus 算出来的分数说了算。</p>
 
       <img
-        src={`${process.env.PUBLIC_URL}/bge-m3-milvus-long-term-memory-illustrations/02-umap-clusters.png`}
+        src="/bge-m3-milvus-long-term-memory-illustrations/02-umap-clusters.png"
         alt="小黑把纸团分进医疗、动物、生活、美食四个圈，新来的黑星星纸团落在医疗圈边上"
         width="2276"
         height="1280"
@@ -215,7 +221,7 @@ idx.add_index(field_name="vector", index_type="FLAT",
       <p>入库就是把向量和原文配对塞进去。查的时候，把查询句同样编码成向量，调一下 <code>client.search</code>，设个 <code>limit=3</code>。返回的每条结果都带着一个 <code>distance</code> 和原文，这里的余弦距离越小，说明意思越贴近。五条数据跑下来，查回的三条全是医疗，排在最前面的，正是「咳嗽伴咯血」那句。</p>
 
       <img
-        src={`${process.env.PUBLIC_URL}/bge-m3-milvus-long-term-memory-illustrations/05-attu-demo-data.png`}
+        src="/bge-m3-milvus-long-term-memory-illustrations/05-attu-demo-data.png"
         alt="Attu 数据浏览器里的 demo_bge_m3 集合，5 条数据，id、1024 维向量与原文一一对应"
         width="1303"
         height="590"
@@ -286,7 +292,7 @@ agent = create_agent(model=llm, tools=tools, store=store)`}</code></pre>
       <p>这两个工具一左一右，其实就是上一篇那句「先查后写」的真正落地版。开口回答前先 <code>search</code>，聊到关键处再 <code>save</code>。至于「什么算关键、值不值得存」，目前还是靠工具描述里的触发条件，让模型自己拿捏。</p>
 
       <img
-        src={`${process.env.PUBLIC_URL}/bge-m3-milvus-long-term-memory-illustrations/03-search-then-write.png`}
+        src="/bge-m3-milvus-long-term-memory-illustrations/03-search-then-write.png"
         alt="小黑一手翻旧卡片，一手写新卡片，箭头指向 Milvus 向量库的箱子"
         width="2048"
         height="1152"
@@ -304,7 +310,7 @@ agent = create_agent(model=llm, tools=tools, store=store)`}</code></pre>
       <p>顺带再记一笔未完成的边角：<code>ListNamespacesOp</code> 在 <code>abatch</code> 里现在直接返回空列表。也就是说，如果 Agent 想查某个人名下到底有哪些记忆分类，目前是列不出来的。提前知道它还没实现，免得以后调试时对着空列表怀疑半天是不是权限配错了。</p>
 
       <img
-        src={`${process.env.PUBLIC_URL}/bge-m3-milvus-long-term-memory-illustrations/04-dimension-mismatch.png`}
+        src="/bge-m3-milvus-long-term-memory-illustrations/04-dimension-mismatch.png"
         alt="小黑推着一把太长的钥匙去开门锁，旁边挂钩上挂着一把正确的短钥匙"
         width="2048"
         height="1152"

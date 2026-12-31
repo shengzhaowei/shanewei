@@ -61,15 +61,21 @@ LIMIT 3;`}</code></pre>
   },
 ];
 
+export const meta = {
+  slug: 'context-window-as-cache',
+  directory: 'memory-rag',
+  title: "把上下文窗口当作缓存来设计",
+  dek: "从 RAG、滑动窗口一路折腾到引用图和链式召回，我是按操作系统管缓存的思路，重新理顺了 Agent 记忆。",
+  dateTime: "2026-11-10",
+  date: "2026 年 11 月 10 日",
+  readingTime: "约 8 分钟",
+  metaDescription: "从 RAG、滑动窗口到引用图与链式召回，按操作系统管缓存的思路重新设计持续在线 Agent 的上下文记忆。",
+};
+
 export function PostContextMemory() {
   return (
     <PostLayout
-      title="把上下文窗口当作缓存来设计"
-      dek="从 RAG、滑动窗口一路折腾到引用图和链式召回，我是按操作系统管缓存的思路，重新理顺了 Agent 记忆。"
-      dateTime="2026-11-10"
-      date="2026 年 11 月 10 日"
-      readingTime="约 8 分钟"
-      metaDescription="从 RAG、滑动窗口到引用图与链式召回，按操作系统管缓存的思路重新设计持续在线 Agent 的上下文记忆。"
+      {...meta}
       toc={TOC_ITEMS}
       references={REFERENCES}
       appendixSections={APPENDIX}
@@ -89,7 +95,7 @@ export function PostContextMemory() {
       </ul>
       <p>说公道话，这四条前提在大多数时候一点毛病都没有。你想想，过去两年大家做得最多的产品是什么？聊天机器人啊。用户发一句，系统搜一圈，模型答完，会话一关，世界清净了。那些老办法本来就是为这种「一问一答」量身定做的，只是大伙儿用顺手了，很少有人把这层前提挑明。</p>
       <img
-        src={`${process.env.PUBLIC_URL}/context-window-as-cache-illustrations/03-infographic-four-defaults.png`}
+        src="/context-window-as-cache-illustrations/03-infographic-four-defaults.png"
         alt="四条默认并排摆开：一次收齐、不留状态、数据不多、不怕慢，每块都钉着一颗钉子，方案是给聊天机器人做的"
         width="2048"
         height="1152"
@@ -100,7 +106,7 @@ export function PostContextMemory() {
       <p>可一旦你做的不是聊天机器人，而是一个持续在线的 Agent，上面四条前提就被一条条全踹翻了。多个任务同时跑着，运行周期动辄按月算，外部事件哗哗地往里涌。老办法照搬进来，死法各有各的难看，指向的根儿倒是同一个。</p>
       <p>最先撞墙的是向量检索的语义漂移。你看着「修登录 bug」和「修认证问题」在向量空间里抱得紧紧的，像极了亲兄弟，结果一查根本分属两个毫不相干的系统。捞回来的东西看着眼熟，跟眼前要办的活儿半毛钱关系没有。</p>
       <img
-        src={`${process.env.PUBLIC_URL}/context-window-as-cache-illustrations/04-comparison-semantic-drift.png`}
+        src="/context-window-as-cache-illustrations/04-comparison-semantic-drift.png"
         alt="左右两颗长得一样的螺丝，左边修登录 bug，右边修认证问题，中间磁铁写着看着很像，下面写长得像，不是一家"
         width="2048"
         height="1152"
@@ -117,7 +123,7 @@ export function PostContextMemory() {
       <p>具体落到执行上，分三步走。先给最少的东西，只放当前对象的 ID 和一小段摘要，就像虚拟内存一开始只映射一页。接着按局部性一点点往外铺：时间上，刚聊过的话题回头很可能再提；空间上，一条消息顺带捎上它前后相邻的话和回复的那一条，一条代码评论捎上所在讨论的上下文。遇到实在太长、Inline 装不下的内容，干脆定个偏小的截断上限，多出来的直接 Spill 出去，留好续读入口——模型真想看全文，自己调工具去翻。</p>
       <p>说白了，Inline 加 Spill 就是拿缓存管理的规矩来做注入决策：热数据零成本直接命中，冷数据老老实实待在外面不占坑，窗口的占用永远有顶，不会失控。</p>
       <img
-        src={`${process.env.PUBLIC_URL}/context-window-as-cache-illustrations/01-cache-drawers.png`}
+        src="/context-window-as-cache-illustrations/01-cache-drawers.png"
         alt="小黑踮脚把热卡片塞进顶层抽屉，冷卡片留在大纸箱里，只留一张小纸条当指针"
         width="2048"
         height="1152"
@@ -199,7 +205,7 @@ export function PostContextMemory() {
         ]}
       />
       <img
-        src={`${process.env.PUBLIC_URL}/context-window-as-cache-illustrations/02-chain-book.png`}
+        src="/context-window-as-cache-illustrations/02-chain-book.png"
         alt="小黑守着一本只摊开一页的大笔记本，手里拿着摘要纸条"
         width="2048"
         height="1152"
@@ -272,3 +278,5 @@ export function PostContextMemory() {
     </PostLayout>
   );
 }
+
+export default PostContextMemory;

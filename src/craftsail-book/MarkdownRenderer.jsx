@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from '../components/Link';
 import { Heading } from '../PostLayout';
 
 /* ==========================================================================
@@ -32,7 +32,7 @@ const stripInlineMarkdown = (text) =>
 
 const resolveImageSrc = (rawSrc) => {
   if (rawSrc.startsWith('__PUBLIC__/')) {
-    return `${process.env.PUBLIC_URL}/${rawSrc.slice('__PUBLIC__/'.length)}`;
+    return `/${rawSrc.slice('__PUBLIC__/'.length)}`;
   }
   return rawSrc;
 };
@@ -72,6 +72,15 @@ export function extractMarkdownToc(markdown) {
       : { id: item.id, label: item.label }
   );
 }
+
+// 原文用的是 GitHub 风格的站内锚点（#1-文档用途），换成本站标题实际的 id
+const githubSlug = (label) => label.toLowerCase().replace(/[^\p{L}\p{N}\s_-]/gu, '').trim().replace(/\s/g, '-');
+const resolveAnchors = (markdown) => {
+  const ids = new Map(extractMarkdownToc(markdown)
+    .flatMap((item) => [item, ...(item.children || [])])
+    .map(({ label, id }) => [githubSlug(label), id]));
+  return markdown.replace(/\]\(#([^)]+)\)/g, (link, slug) => (ids.has(slug) ? `](#${ids.get(slug)})` : link));
+};
 
 const INLINE_TOKEN_SOURCE =
   '!\\[([^\\]]*)\\]\\(([^)]+)\\)|\\[([^\\]]+)\\]\\(([^)]+)\\)|`([^`]+)`|\\*\\*([^*]+)\\*\\*|~~([^~]+)~~|\\*([^*]+)\\*';
@@ -155,7 +164,7 @@ const splitTableRow = (line) => {
 };
 
 export function MarkdownRenderer({ content }) {
-  const lines = (content || '').replace(/\r\n/g, '\n').split('\n');
+  const lines = resolveAnchors(content || '').replace(/\r\n/g, '\n').split('\n');
   const blocks = [];
   let i = 0;
   let headingIdx = 0;

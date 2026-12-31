@@ -164,15 +164,21 @@ if __name__ == "__main__":
   },
 ];
 
+export const meta = {
+  slug: 'mini-agent-100-lines',
+  directory: 'agent',
+  title: "100 行代码写一个 Agent，手写 ReAct 循环",
+  dek: "不用急着背框架 API。一个 for 循环加两个普通函数，剥到最里层，这就是 Agent 的全部。",
+  dateTime: "2026-11-14",
+  date: "2026 年 11 月 14 日",
+  readingTime: "约 6 分钟",
+  metaDescription: "不用任何框架，不到 100 行 Python 手写一个能跑的 DeepSeek Agent：拆透 ReAct 循环、工具声明、消息历史、步数护栏，以及从最小循环到生产系统中间隔着什么。",
+};
+
 export function PostMiniAgent() {
   return (
     <PostLayout
-      title="100 行代码写一个 Agent，手写 ReAct 循环"
-      dek="不用急着背框架 API。一个 for 循环加两个普通函数，剥到最里层，这就是 Agent 的全部。"
-      dateTime="2026-11-14"
-      date="2026 年 11 月 14 日"
-      readingTime="约 6 分钟"
-      metaDescription="不用任何框架，不到 100 行 Python 手写一个能跑的 DeepSeek Agent：拆透 ReAct 循环、工具声明、消息历史、步数护栏，以及从最小循环到生产系统中间隔着什么。"
+      {...meta}
       toc={TOC_ITEMS}
       references={REFERENCES}
       appendixSections={APPENDIX}
@@ -190,7 +196,7 @@ export function PostMiniAgent() {
       <p>ReAct 这词听着挺学术，翻成人话其实就六个字：想、动、看结果——然后接着想、接着动、接着看，直到想明白为止。论文里叫 Thought、Action、Observation，落到代码里，就是一个平平无奇的 <code>for</code> 循环，分别对应模型想、代码执行、结果再回到模型手里。</p>
 
       <img
-        src={`${process.env.PUBLIC_URL}/mini-agent-100-lines-illustrations/01-loop-track.png`}
+        src="/mini-agent-100-lines-illustrations/01-loop-track.png"
         alt="小黑坐环形轨道小车上，手里捏着纸条，先想想、动手、看结果、再想一遍"
         width="2048"
         height="1152"
@@ -243,7 +249,7 @@ export function PostMiniAgent() {
       <p>别小看 <code>description</code> 这短短一行。要是手滑把读文件的描述写成了写入文件，模型想读文件的时候就会乖乖去调写文件。工具声明就是写给模型看的接口文档，糊弄不得。</p>
 
       <img
-        src={`${process.env.PUBLIC_URL}/mini-agent-100-lines-illustrations/03-infographic-drawer-manual.png`}
+        src="/mini-agent-100-lines-illustrations/03-infographic-drawer-manual.png"
         alt="文件柜两个抽屉，抽屉上贴着 read_file 和 write_file 的描述卡片，声明是给模型看的接口文档"
         width="2048"
         height="1152"
@@ -257,7 +263,7 @@ export function PostMiniAgent() {
       <p>当然，上下文窗口就那么大，对话一长列表迟早撑爆，进生产就得做压缩和摘要。但底层机制就是这么一个列表，先把机制摸透，再谈优化。</p>
 
       <img
-        src={`${process.env.PUBLIC_URL}/mini-agent-100-lines-illustrations/02-memory-stack.png`}
+        src="/mini-agent-100-lines-illustrations/02-memory-stack.png"
         alt="小黑踮脚顶着一摞歪歪斜斜的纸，列表一空就失忆"
         width="2048"
         height="1152"
@@ -273,7 +279,7 @@ export function PostMiniAgent() {
       <p>除了这两条明面上的护栏，还有一个经常被忽略的隐性护栏：只读与可控的工具边界。给 Agent 的工具越少、权限越小，翻车的代价就越低。读文件、查数据是最稳的起步选择；写文件会覆盖原内容，已经得留个心眼；至于删文件、直接改生产数据，压根不该出现在起步的工具箱里。</p>
 
       <img
-        src={`${process.env.PUBLIC_URL}/mini-agent-100-lines-illustrations/04-infographic-step-brake.png`}
+        src="/mini-agent-100-lines-illustrations/04-infographic-step-brake.png"
         alt="步数条走满 10 格，到了就停，工具出错喂回去，步数上限是死循环的刹车"
         width="2048"
         height="1152"

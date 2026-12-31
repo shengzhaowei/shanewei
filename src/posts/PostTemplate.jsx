@@ -1,12 +1,13 @@
 import React from 'react';
-import { PostLayout, Heading } from '../PostLayout';
-// 交互图（可选）：import { Compare, DotGrid, LineChart, MetricChart } from '../figures';
+import { PostLayout, Heading } from '../../PostLayout';
+// 交互图（可选）：import { Compare, DotGrid, LineChart, MetricChart } from '../../figures';
 // 用法、色板和「不要编造数据」的约束见 ARTICLE_GUIDE.md 第 6 节。
 
 /* ==========================================================================
    文章模板 —— 新文章从这里复制开始
    使用方法见项目根目录 ARTICLE_GUIDE.md（文章生成标准）
-   复制本文件到 src/posts/ 下并重命名，然后修改下方【必填】与【选填】数据。
+   复制本文件到 src/posts/<目录>/ 下并重命名，然后修改下方【必填】与【选填】数据。
+   不用登记路由、列表和 sitemap：构建时会读取每篇的 meta 自动生成。
    ========================================================================== */
 
 const TOC_ITEMS = [
@@ -41,19 +42,26 @@ SELECT 1;`}</code></pre>
   },
 ];
 
+export const meta = {
+  /* 【必填】文章元信息 */
+  slug: 'your-article-slug',        // 网址就是 /posts/your-article-slug，发布后不要再改
+  directory: 'agent',               // agent / memory-rag / harness-infra / geo-product
+  title: '文章标题',
+  dek: '一句话副标题：这篇文章解决了什么问题、给出了什么结论。',
+  dateTime: '2026-11-11',           // ISO 日期，决定列表排序
+  date: '2026 年 11 月 11 日',       // 展示日期
+  readingTime: '约 N 分钟',          // 正文 500 字 ≈ 1 分钟估算
+  metaDescription: '搜索结果里显示的描述，70 到 90 字，每篇都要不同。',
+
+  /* 【选填】 */
+  // updated: '2026-12-01',         // 有实质修改时填，会写进 sitemap 和结构化数据
+  link: { href: 'https://github.com/shengzhaowei/xxx', label: 'GitHub 上的代码' }, // 状态行外链
+};
+
 export function ArticleSlug() {
   return (
     <PostLayout
-      /* 【必填】文章元信息 */
-      title="文章标题（与首页列表、路由含义一致）"
-      dek="一句话副标题：这篇文章解决了什么问题、给出了什么结论。"
-      dateTime="2026-11-11"          // ISO 日期，用于 <time> 语义
-      date="2026 年 11 月 11 日"      // 展示日期
-      readingTime="约 N 分钟"         // 正文 500 字 ≈ 1 分钟估算
-      metaDescription="页面 description meta，100 字以内。"
-
-      /* 【选填】状态行外链，如 GitHub 代码仓库 */
-      link={{ href: 'https://github.com/shengzhaowei/xxx', label: 'GitHub 上的代码' }}
+      {...meta}
 
       /* 【必填】结构与数据 */
       toc={TOC_ITEMS}

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from '../../components/Link';
 import { PostLayout, Heading } from '../../PostLayout';
 
 const TOC_ITEMS = [
@@ -49,15 +49,21 @@ const APPENDIX = [
   },
 ];
 
+export const meta = {
+  slug: 'enterprise-kb-document-cleaning',
+  directory: 'memory-rag',
+  title: "企业知识库的文档清洗：脏数据是怎么把 RAG 拖垮的",
+  dek: "换再强的检索模型，也救不回一堆重复、过期、格式乱七八糟的文档。知识库答得准不准，其实在入库之前就定了一大半。",
+  dateTime: "2026-12-30",
+  date: "2026 年 12 月 30 日",
+  readingTime: "约 6 分钟",
+  metaDescription: "企业知识库文档清洗实战：解决来源杂乱、版本重复、结构切分、权限与日期元数据、清洗流水线质量检查与增量更新。",
+};
+
 export function PostKbCleaning() {
   return (
     <PostLayout
-      title="企业知识库的文档清洗：脏数据是怎么把 RAG 拖垮的"
-      dek="换再强的检索模型，也救不回一堆重复、过期、格式乱七八糟的文档。知识库答得准不准，其实在入库之前就定了一大半。"
-      dateTime="2026-12-30"
-      date="2026 年 12 月 30 日"
-      readingTime="约 6 分钟"
-      metaDescription="企业知识库文档清洗实战：解决来源杂乱、版本重复、结构切分、权限与日期元数据、清洗流水线质量检查与增量更新。"
+      {...meta}
       toc={TOC_ITEMS}
       references={REFERENCES}
       appendixSections={APPENDIX}

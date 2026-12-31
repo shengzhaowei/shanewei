@@ -1,0 +1,12 @@
+---
+// 阅读页外壳：文章、手册、电子书、关于、专栏目录共用
+import '@fontsource-variable/inter/wght.css';
+import '@fontsource/instrument-serif/latin-400.css';
+import serif from '@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2?url';
+import Base from './Base.astro';
+---
+<Base {...Astro.props}>
+  <link slot="head" rel="preload" href={serif} as="font" type="font/woff2" crossorigin />
+  <slot />
+</Base>
+<script>import '../scripts/reader.js';</script>

@@ -2,10 +2,6 @@ import React from 'react';
 import { PostLayout, Heading } from '../../PostLayout';
 import { Compare, DotGrid, LineChart, MetricChart } from '../../figures';
 
-const formatPercent = (value) => (
-  Number.isInteger(value) ? `${value}%` : `${Number(value).toFixed(2)}%`
-);
-
 const TOC_ITEMS = [
   { id: 'feedback-trace', label: '反馈来了，先还原现场' },
   { id: 'fixed-scene', label: '评测的前提是固定问题现场' },
@@ -87,19 +83,22 @@ const APPENDIX = [
   },
 ];
 
+export const meta = {
+  slug: 'agent-evaluation-with-fixed-evidence',
+  directory: 'agent',
+  title: "用固定证据评测已经上线的 Agent",
+  dek: "Agent 上线后，用户丢来一句「分析不准」是最难接的球。用固定问题现场、五档语义评分，把质量、延迟和成本放在同一张桌子上看，评测只回答一件事：你这次改动，到底管不管用。",
+  dateTime: "2026-11-11",
+  date: "2026 年 11 月 11 日",
+  readingTime: "约 8 分钟",
+  metaDescription: "拆解得物压测智能分析 Agent 的评测与治理实践：怎么用 Trace 还原现场、用固定 Mock 证据防漂移、用五档语义评分和单变量对照，判断已上线的 Agent 到底有没有变好。",
+  link: { href: 'https://mp.weixin.qq.com/s/7e9NZZGUJa3titSHleOtXg', label: '原文：得物技术' },
+};
+
 export function PostAgentEvaluation() {
   return (
     <PostLayout
-      title="用固定证据评测已经上线的 Agent"
-      dek="Agent 上线后，用户丢来一句「分析不准」是最难接的球。用固定问题现场、五档语义评分，把质量、延迟和成本放在同一张桌子上看，评测只回答一件事：你这次改动，到底管不管用。"
-      dateTime="2026-11-11"
-      date="2026 年 11 月 11 日"
-      readingTime="约 8 分钟"
-      metaDescription="拆解得物压测智能分析 Agent 的评测与治理实践：怎么用 Trace 还原现场、用固定 Mock 证据防漂移、用五档语义评分和单变量对照，判断已上线的 Agent 到底有没有变好。"
-      link={{
-        href: 'https://mp.weixin.qq.com/s/7e9NZZGUJa3titSHleOtXg',
-        label: '原文：得物技术',
-      }}
+      {...meta}
       toc={TOC_ITEMS}
       references={REFERENCES}
       appendixSections={APPENDIX}
@@ -115,7 +114,7 @@ export function PostAgentEvaluation() {
       <p>想把这两件事撑起来，靠人脑回忆肯定没戏，全得靠完整的过程记录。原文把 Langfuse 放在治理链路里的位置定得很克制，也很清楚：它不掺和业务诊断，只老老实实记下输入输出、工具调用、耗时和成本，再把用户反馈、调用证据和评测结果全挂到同一次执行上。手里有了 Trace ID，事后那句模糊的「分析不准」，才能重新展开成一个能一帧一帧复盘的分析现场——先对调用时间、业务场景、用户输入和 Agent 版本，再点开关键工具节点，一眼看清到底是证据漏采了、工具挂了、规则跑偏了，还是证据明明就在手里，模型自己没用好。</p>
 
       <img
-        src={`${process.env.PUBLIC_URL}/agent-evaluation-with-fixed-evidence-illustrations/03-flowchart-restore-scene.png`}
+        src="/agent-evaluation-with-fixed-evidence-illustrations/03-flowchart-restore-scene.png"
         alt="四步流程图：一条反馈、拿到 Trace ID、核对与展开、定位问题"
         width="2048"
         height="1152"
@@ -134,7 +133,7 @@ export function PostAgentEvaluation() {
       <p>对照规矩也得事先立清楚。你要验证一次 Skill、规则或者分析流程的改动，那就把数据集、Mock 证据、模型、评测器和执行预算全部锁死，只改要验证的那一块。要比较候选模型，反过来锁死 Agent 实现和评测配置，只换模型。碰上结果忽高忽低的 Case，别拿跑得最好那一次去报喜——老老实实重复跑，单次最高分说了不算。</p>
 
       <img
-        src={`${process.env.PUBLIC_URL}/agent-evaluation-with-fixed-evidence-illustrations/01-fixed-scene-clothesline.png`}
+        src="/agent-evaluation-with-fixed-evidence-illustrations/01-fixed-scene-clothesline.png"
         alt="小黑拉紧晾衣绳，绳上夹着同一张现场纸，风吹不动"
         width="2048"
         height="1152"
@@ -148,7 +147,7 @@ export function PostAgentEvaluation() {
       <p>你想想看，要是当时只盯着延迟和成本看板，006 简直像一次大获全胜的优化，说不定直接就推上线、写进周报了。评测系统最值钱的瞬间，往往就在这种时候——它把藏在「变快变省」背后的质量回退一把拽出来，逼着你再钻回低分案例里找毛病。</p>
 
       <img
-        src={`${process.env.PUBLIC_URL}/agent-evaluation-with-fixed-evidence-illustrations/02-regression-leaking-bucket.png`}
+        src="/agent-evaluation-with-fixed-evidence-illustrations/02-regression-leaking-bucket.png"
         alt="小黑往木桶里倒水，桶底有洞，水位漏到 83"
         width="2048"
         height="1152"
@@ -195,8 +194,8 @@ export function PostAgentEvaluation() {
         yMin={60}
         yMax={100}
         yTicks={[60, 70, 80, 90, 100]}
-        formatX={(value) => String(value).padStart(3, '0')}
-        formatY={formatPercent}
+        xDigits={3}
+        yUnit="%"
         pointLabels
         endLabels={false}
         marker={{ at: 6, label: '回落' }}
@@ -217,7 +216,7 @@ export function PostAgentEvaluation() {
       <p>分档也很干脆，只从五个离散档位里取：1、0.75、0.5、0.25、0，不准给 0.63 这种模棱两可的中间数。主要评分点盖全了、没实质性错误，给 1；主要问题解决了、只差一点轻微遗漏，给 0.75；只覆盖了部分要点、或者有重要缺失，给 0.5；对解决问题帮得有限，给 0.25；核心结论说反了、答非所问或者干脆吐了个空，直接 0。更细的是三条硬上限：主要问题没解决，最高卡死在 0.25；解决了但缺了重要内容或没守住用户明确提的约束，最高给到 0.5；要是关键证据缺失，直接影响结论的可信度或可执行性，那最多只能拿 0.75。</p>
 
       <img
-        src={`${process.env.PUBLIC_URL}/agent-evaluation-with-fixed-evidence-illustrations/04-infographic-five-tiers.png`}
+        src="/agent-evaluation-with-fixed-evidence-illustrations/04-infographic-five-tiers.png"
         alt="五格量杯：1、0.75、0.5、0.25、0 五档评分，附三条上限规则"
         width="2048"
         height="1152"

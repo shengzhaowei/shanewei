@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from '../../components/Link';
 import { PostLayout, Heading } from '../../PostLayout';
 
 const TOC_ITEMS = [
@@ -57,16 +57,22 @@ const APPENDIX = [
   },
 ];
 
+export const meta = {
+  slug: 'seo-to-geo-cited-by-ai',
+  directory: 'geo-product',
+  title: "从 SEO 到 GEO：内容怎么同时被搜索引擎和 AI 引用",
+  dek: "越来越多读者不再点开链接，而是直接看 AI 拼出来的答案。同一篇文章想同时过搜索引擎和 AI 两关，写法真的得跟着变。",
+  dateTime: "2026-12-29",
+  date: "2026 年 12 月 29 日",
+  readingTime: "约 6 分钟",
+  metaDescription: "聊聊 SEO 和 GEO 的异同、AI 到底爱引用什么样的内容，以及个人博客能直接落地的动作和常见误区，只讲原则不编算法内幕。",
+  link: { href: 'https://craftsail.com/', label: 'Craftsail handbook' },
+};
+
 export function PostSeoToGeo() {
   return (
     <PostLayout
-      title="从 SEO 到 GEO：内容怎么同时被搜索引擎和 AI 引用"
-      dek="越来越多读者不再点开链接，而是直接看 AI 拼出来的答案。同一篇文章想同时过搜索引擎和 AI 两关，写法真的得跟着变。"
-      dateTime="2026-12-29"
-      date="2026 年 12 月 29 日"
-      readingTime="约 6 分钟"
-      metaDescription="聊聊 SEO 和 GEO 的异同、AI 到底爱引用什么样的内容，以及个人博客能直接落地的动作和常见误区，只讲原则不编算法内幕。"
-      link={{ href: 'https://craftsail.com/', label: 'Craftsail handbook' }}
+      {...meta}
       toc={TOC_ITEMS}
       references={REFERENCES}
       appendixSections={APPENDIX}

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from '../../components/Link';
 import { PostLayout, Heading } from '../../PostLayout';
 
 const TOC_ITEMS = [
@@ -48,15 +48,21 @@ const APPENDIX = [
   },
 ];
 
+export const meta = {
+  slug: 'personal-site-geo-playbook',
+  directory: 'geo-product',
+  title: "个人站点的 GEO 实操：sitemap、结构化数据与内链",
+  dek: "不讲虚的，直接拿本站刚做完的一整套动作当教程：canonical、Open Graph、Person 结构化数据、robots、sitemap 和主题内链，照着走一遍，半天就能补齐。",
+  dateTime: "2026-12-30",
+  date: "2026 年 12 月 30 日",
+  readingTime: "约 6 分钟",
+  metaDescription: "以个人博客真实改造为例的 GEO 实操教程：canonical、Open Graph、Person JSON-LD sameAs、robots、sitemap、主题集群内链与日常维护。",
+};
+
 export function PostGeoPlaybook() {
   return (
     <PostLayout
-      title="个人站点的 GEO 实操：sitemap、结构化数据与内链"
-      dek="不讲虚的，直接拿本站刚做完的一整套动作当教程：canonical、Open Graph、Person 结构化数据、robots、sitemap 和主题内链，照着走一遍，半天就能补齐。"
-      dateTime="2026-12-30"
-      date="2026 年 12 月 30 日"
-      readingTime="约 6 分钟"
-      metaDescription="以个人博客真实改造为例的 GEO 实操教程：canonical、Open Graph、Person JSON-LD sameAs、robots、sitemap、主题集群内链与日常维护。"
+      {...meta}
       toc={TOC_ITEMS}
       references={REFERENCES}
       appendixSections={APPENDIX}

@@ -1,8 +1,11 @@
 import { useEffect, useState } from 'react';
 
+// 构建时还不知道容器多宽，先按正文栏的常见宽度画一张，图就在 HTML 里了。
+const STATIC_WIDTH = 720;
+
 // 跟随容器宽度重绘 SVG。宽度取整，避免亚像素抖动触发无限重绘。
 export function useElementWidth(ref) {
-  const [width, setWidth] = useState(0);
+  const [width, setWidth] = useState(STATIC_WIDTH);
 
   useEffect(() => {
     const element = ref.current;

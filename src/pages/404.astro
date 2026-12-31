@@ -1,0 +1,20 @@
+---
+import Reader from '../layouts/Reader.astro';
+import { SiteHeader } from '../PostLayout';
+---
+<Reader path="/404" title="这片海域没有标注 | shane wei" description="没有找到这个页面。" noindex>
+  <div class="editorial">
+    <div class="ed-page ed-home">
+      <SiteHeader />
+      <main class="ed-posts-index">
+        <h1>这片海域没有标注</h1>
+        <p>这个网址没有对应的页面，可能是链接写错了，也可能是文章换了地方。</p>
+        <p class="ways"><a href="/">回到航海图</a>，或者去<a href="/posts">专栏目录</a>、<a href="/craftsail-book">出海手册</a>、<a href="/books/claude-code">电子书</a>里找找。</p>
+      </main>
+    </div>
+  </div>
+</Reader>
+<style>
+  .ways { margin-top: 1.5rem; }
+  .ways a { text-decoration-line: underline; }
+</style>

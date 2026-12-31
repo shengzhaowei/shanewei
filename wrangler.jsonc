@@ -7,7 +7,10 @@
   },
   "assets": {
     "directory": "build",
-    "not_found_handling": "single-page-application"
+    // 线上网址不带结尾斜杠：/posts/x 直接返回 posts/x.html，/posts/x/ 跳转过去
+    "html_handling": "drop-trailing-slash",
+    // 不存在的网址返回 404.html 和真正的 404 状态码
+    "not_found_handling": "404-page"
   },
   // 非生产分支会跑 `npx wrangler preview`，没有这个字段会直接失败。
   // 可以是空对象：assets 和 compatibility 仍留在顶层。

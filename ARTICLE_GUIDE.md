@@ -8,11 +8,11 @@
 
 ## 1. 页面版式（已由 PostLayout 固化，不要手写）
 
-文章详情页统一由 `src/PostLayout.jsx` 渲染，版式规则已写死在组件与 `editorial.css` 中：
+文章详情页统一由 `src/PostLayout.jsx` 渲染，版式规则已写死在组件与 `src/styles/editorial.css` 中：
 
 | 区域 | 规则 |
 | --- | --- |
-| 页头 | 站名 + 「关于 / 文章」导航 + 主题切换，粘性吸顶 |
+| 页头 | 站名 + 导航 + 主题切换，粘性吸顶 |
 | 文章头 | H1 标题 → 副标题（dek）→ 状态行（日期 + 阅读时长 + 可选外链）→ 分隔线 |
 | 目录 | **宽屏（≥1024px）：左侧粘性目录栏**，随滚动高亮当前章节，子目录仅在阅读中展开；**窄屏：正文顶部折叠目录** |
 | 正文 | 居中单栏，约 42rem 栏宽，行高 1.95，中文排版 |
@@ -24,34 +24,33 @@
 
 ## 2. 新建文章的标准流程
 
-1. 复制 `src/posts/PostTemplate.jsx` 到 `src/posts/YourArticle.jsx`，组件命名用大驼峰（如 `PostFlashcards`）。
-2. 修改文件内的 `TOC_ITEMS`、`REFERENCES`、`APPENDIX` 三组数据与正文 JSX。
-3. 在 `src/App.js` 注册路由：
-   ```jsx
-   import { PostFlashcards } from './posts/YourArticle';
-   // <Route path="/posts/your-article-slug" element={<PostFlashcards />} />
-   ```
-   路径规范：一律 `/posts/<kebab-case-slug>`。
-4. 在 `src/Editorial.jsx` 的 `EditorialHome` 文章列表中登记（新文章排最上面）：
-   ```jsx
-   <li>
-     <Link to="/posts/your-article-slug">文章标题</Link>
-     <time dateTime="2026-11-11">2026.11.11</time>
-   </li>
-   ```
-5. 本地 `npm start` 验证宽屏左目录、窄屏折叠目录、锚点跳转、深色模式四项。
+1. 复制 `src/posts/PostTemplate.jsx` 到 `src/posts/<目录>/YourArticle.jsx`，组件命名用大驼峰（如 `PostFlashcards`）。目录是 `agent`、`memory-rag`、`harness-infra`、`geo-product` 之一。
+2. 填写 `meta`，修改 `TOC_ITEMS`、`REFERENCES`、`APPENDIX` 三组数据与正文 JSX。
+3. `npm start` 验证宽屏左目录、窄屏折叠目录、锚点跳转、深色模式四项。
+4. `npm run build && npm test`，通过后再提交。
+
+不用登记路由、文章列表和 sitemap。构建时会读取每篇的 `meta`，自动生成页面、首页灯塔、专栏目录、`sitemap.xml`、`rss.xml`、`llms.txt`、结构化数据和 1200×630 分享图。
+
+配图放在 `public/<文章>-illustrations/`，正文照常引用 PNG 或 JPG。构建时会转成 WebP；找不到的图会从页面里去掉，并在构建日志里警告。
 
 ## 3. PostLayout 组件契约
 
 ```jsx
+export const meta = {
+  slug: 'your-article-slug',      // 必填，网址 /posts/<slug>，发布后不要改
+  directory: 'agent',             // 必填，所属专栏目录
+  title: '标题',                   // 必填，同时用于页面标题和分享图
+  dek: '一句话副标题',              // 必填
+  dateTime: '2026-11-11',         // 必填，ISO 日期
+  date: '2026 年 11 月 11 日',     // 必填，展示日期
+  readingTime: '约 6 分钟',        // 必填，500 字 ≈ 1 分钟
+  metaDescription: '页面描述',      // 必填，70–90 字，每篇不同
+  updated: '2026-12-01',          // 选填，有实质修改时填
+  link: { href, label },          // 选填，状态行外链（如 GitHub）
+};
+
 <PostLayout
-  title="标题"                    // 必填，同时用于 document.title
-  dek="一句话副标题"               // 必填
-  dateTime="2026-11-11"           // 必填，ISO 日期
-  date="2026 年 11 月 11 日"       // 必填，展示日期
-  readingTime="约 6 分钟"          // 必填，500 字 ≈ 1 分钟
-  metaDescription="页面描述"        // 必填，<100 字
-  link={{ href, label }}          // 选填，状态行外链（如 GitHub）
+  {...meta}
   toc={TOC_ITEMS}                 // 必填，正文章节
   references={REFERENCES}         // 必填，参考文献列表
   appendixSections={APPENDIX}     // 必填，附录小节
@@ -59,6 +58,8 @@
   正文 JSX
 </PostLayout>
 ```
+
+文章在构建时渲染成静态 HTML，浏览器不会加载 React，所以正文里不要写 `useState`、`onClick` 这类交互；需要交互时用第 6 节的图。
 
 ### 3.1 数据结构
 
@@ -110,8 +111,7 @@ const APPENDIX = [
 实现在 `src/figures/`，样式在 `src/figures/figures.css`。文章里这样引入：
 
 ```jsx
-import { Compare, DotGrid, LineChart, MetricChart } from '../figures';
-// 若组件放在 src/ 根目录而不是 src/posts/，路径改成 './figures'
+import { Compare, DotGrid, LineChart, MetricChart } from '../../figures';
 ```
 
 图放在相关段落后面，带 `title` 和 `caption`。图注里写清数字或引文的出处，例如「数字来自得物技术原文」。不要把图题写成正文的 H2/H3，以免打乱目录。
@@ -128,6 +128,8 @@ import { Compare, DotGrid, LineChart, MetricChart } from '../figures';
 键盘：Compare 的气泡用上下方向键打开列表，Enter / 空格选定，Escape 关闭。折线图是横向 slider，左右方向键移动。点阵是 listbox，方向键在点之间移动。提示不依赖悬停：聚焦、点按和方向键都会打开，折线图另有「数据表」。
 
 深色模式走 `html[data-theme="dark"]`，打印时保留图形颜色、展开数据表，并藏起只在屏幕上出现的菜单和浮层。窄屏下对照改为上下堆叠，条形图的柱换到标签下一行，图不得把正文栏撑出横向滚动。
+
+props 会随 HTML 一起输出，只能写文字、数字、数组和普通对象，不能传函数或 JSX。折线图的单位用 `yUnit`，横轴补零用 `xDigits`。
 
 下面的片段只说明 props 长什么样，里面的数字不能抄进文章。
 
@@ -150,7 +152,7 @@ import { Compare, DotGrid, LineChart, MetricChart } from '../figures';
   x={[1, 2, 3]}
   yMin={0}
   yMax={100}
-  formatY={(value) => `${value}%`}
+  yUnit="%"
   series={[{ key: 's', name: '系列名', tone: 'good', values: [10, 20, 15] }]}
 />
 ```
@@ -165,11 +167,11 @@ import { Compare, DotGrid, LineChart, MetricChart } from '../figures';
 - [ ] `TOC_ITEMS` 的 id 与正文每个 `<Heading>` 一一对应，无遗漏、无多余
 - [ ] 文末依次出现「参考文献与阅读」「附录」，且已进入目录
 - [ ] 参考文献全部真实可访问；附录至少 1 小节
-- [ ] `document.title` 为「文章标题 | 盛兆威」；路由与首页列表已登记
+- [ ] `npm run build && npm test` 通过，构建日志里没有这篇的图片警告
 - [ ] 深色模式下正文、目录、锚点、代码块对比度正常
 - [ ] 打印预览隐藏目录/进度条/回顶按钮
 - [ ] 若使用交互图：数字和引文都能在本文中找到，图注写了出处；窄屏无横向溢出；方向键能操作；深色模式下对比度正常
 
 ---
 
-*版式实现：`src/PostLayout.jsx` + `src/editorial.css`（`.ed-post-layout` / `.ed-toc-side` / `.ed-references` / `.ed-appendix`）。改动版式前先读本文档。*
+*版式实现：`src/PostLayout.jsx` + `src/styles/editorial.css`（`.ed-post-layout` / `.ed-toc-side` / `.ed-references` / `.ed-appendix`）。改动版式前先读本文档。*

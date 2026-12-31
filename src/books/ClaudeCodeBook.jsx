@@ -1,7 +1,7 @@
 import React from 'react';
-import { Link, Navigate, useParams } from 'react-router-dom';
-import '../book.css';
-import { BOOK, CHAPTERS, REFERENCES, chapterById } from './claudeCodeBookData';
+import { Link } from '../components/Link';
+import '../styles/book.css';
+import { BOOK, CHAPTERS, REFERENCES } from './claudeCodeBookData';
 import {
   BookTopBar,
   BookProgress,
@@ -9,9 +9,6 @@ import {
   BookMobileToc,
   BookRightOutline,
   BookPrevNext,
-  useImmersive,
-  useScrollToTopOnMount,
-  useBookMeta,
   chapterUrl,
   bookHomeUrl,
 } from './BookLayout';
@@ -24,7 +21,7 @@ import {
    顶部进度条、章末上下章导航。沉浸式（F 键）与主题切换也一样。
    ========================================================================== */
 
-const readingMinutes = (words) => `约 ${Math.max(1, Math.round(words / 500))} 分钟`;
+export const readingMinutes = (words) => `约 ${Math.max(1, Math.round(words / 500))} 分钟`;
 
 const TocRow = ({ chapter }) => (
   <Link className="bk-toc-row" to={chapterUrl(chapter.id)}>
@@ -39,17 +36,10 @@ const TocRow = ({ chapter }) => (
 );
 
 export function ClaudeCodeBookHome() {
-  const [immersive, toggleImmersive] = useImmersive();
-  useScrollToTopOnMount();
-  useBookMeta(
-    'Claude Code 电子书 · 从上手到深入',
-    '从 npm 包 source map 还原出来的 Claude Code 完整源码精读：实战上手 4 章，源码精读 8 章，带你一层层翻开终端 Agent 的真实内核。',
-  );
-
   return (
-    <div className={`book${immersive ? ' book-immersive' : ''}`}>
+    <div className="book">
       <BookProgress />
-      <BookTopBar crumb={BOOK.crumb} immersive={immersive} onToggleImmersive={toggleImmersive} />
+      <BookTopBar crumb={BOOK.crumb} />
 
       <section className="bk-hero">
         <div className="bk-hero-grid">
@@ -129,29 +119,14 @@ export function ClaudeCodeBookHome() {
   );
 }
 
-export function ClaudeCodeBookChapter() {
-  const { chapterId } = useParams();
-  const chapter = chapterById(chapterId);
-  const [immersive, toggleImmersive] = useImmersive();
-  useScrollToTopOnMount(chapterId);
-  useBookMeta(
-    chapter ? `${chapter.code} ${chapter.title} · Claude Code 电子书` : 'Claude Code 电子书',
-    chapter ? `${chapter.code} ${chapter.title}，${readingMinutes(chapter.words)}。` : '',
-  );
-
-  if (!chapter) {
-    return <Navigate to={bookHomeUrl} replace />;
-  }
-
+export function ClaudeCodeBookChapter({ chapter }) {
   const isAppendix = chapter.id === 'appendix';
 
   return (
-    <div className={`book${immersive ? ' book-immersive' : ''}`}>
+    <div className="book">
       <BookProgress />
       <BookTopBar
         crumb={`${chapter.code} / ${chapter.title}`}
-        immersive={immersive}
-        onToggleImmersive={toggleImmersive}
       />
 
       <div className="bk-page">

@@ -1,0 +1,14 @@
+---
+import Reader from '../../layouts/Reader.astro';
+import { CraftsailBookHome } from '../../craftsail-book/CraftsailBookPage';
+import { ALL_CRAFTSAIL_ARTICLES } from '../../craftsail-book/catalog';
+import { HANDBOOK as page } from '../../lib/pages';
+import { SITE } from '../../lib/site';
+import { breadcrumb, itemList } from '../../lib/schema';
+
+const items = ALL_CRAFTSAIL_ARTICLES.map((item) => ({ title: item.title, path: `${page.path}/${item.category}/${item.slug}` }));
+const schema = [breadcrumb([page.title, page.path]), itemList(page.title, items)];
+---
+<Reader path={page.path} title={`${page.title}：把海外增长拆成工程题 | ${SITE.name}`} description={page.description} schema={schema}>
+  <CraftsailBookHome />
+</Reader>

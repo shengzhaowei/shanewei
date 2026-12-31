@@ -112,7 +112,7 @@
 
 ## 开源贡献栏目（2026-12-31）
 
-首页新增「开源贡献」栏目（`id="open-source"`，位于「正在做」之后、「文章」之前）：10 个上游项目卡片，含官方头像图标、star 数、已合并 PR 数（链到各仓库的作者合并 PR 列表）。数据 2026-12-31 现查 GitHub，写在 `src/Editorial.jsx` 的 `OPEN_SOURCE_PROJECTS` 数组，总数由数组求和。
+「开源贡献」栏目（`/about#open-source`，首页海图上是开源海的浮标）：10 个上游项目卡片，含官方头像图标、star 数、已合并 PR 数（链到各仓库的作者合并 PR 列表）。数据 2026-12-31 现查 GitHub，写在 `src/data/profile.js` 的 `OPEN_SOURCE_PROJECTS` 数组，总数由数组求和。
 
 | 项目 | star（2026-12-31） | 已合并 PR |
 | --- | ---: | ---: |
@@ -132,8 +132,8 @@
 
 ## X 精选栏目（2026-12-31）
 
-首页新增「在 X 上写什么」栏目（`id="x-posts"`，位于「开源贡献」之后、「文章」之前），面向国内 SEO：让百度等国内搜索引擎和 AI 能抓到「shane wei X」「szw666888」与热门帖子中文摘要。账号卡含显示名 shane wei、handle @szw666888、蓝标、简介中英对照、北京、Craftsail 联合创始人、粉丝 3,643 / 关注 1,879（2026-12-29 截图，带日期）。热门帖子 15 条写在 `src/Editorial.jsx` 的 `X_POSTS` 数组，按浏览量降序，浏览/赞/转发来自 2026-12-30 原创奖励选帖页截图并标注日期；截图裁掉指标的 7 条只写标题摘要不写数字。除企业级 Agent 权限长帖有确切 status 链接外，其余帖子统一链账号主页，不编造链接；主题对应的帖子内链站内长文。
+「在 X 上写什么」栏目（`/about#x-posts`，首页海图上是漂流瓶），面向国内 SEO：让百度等国内搜索引擎和 AI 能抓到「shane wei X」「szw666888」与热门帖子中文摘要。账号卡含显示名 shane wei、handle @szw666888、蓝标、简介中英对照、北京、Craftsail 联合创始人、粉丝 3,643 / 关注 1,879（2026-12-29 截图，带日期）。热门帖子 15 条写在 `src/data/profile.js` 的 `X_POSTS` 数组，按浏览量降序，浏览/赞/转发来自 2026-12-30 原创奖励选帖页截图并标注日期；截图裁掉指标的 7 条只写标题摘要不写数字。除企业级 Agent 权限长帖有确切 status 链接外，其余帖子统一链账号主页，不编造链接；主题对应的帖子内链站内长文。
 
-`public/index.html` 的 description / keywords 已补「shane wei X、szw666888」，JSON-LD Person 的 `sameAs` 原本已有 X 链接。百度收录还差用户自己去百度搜索资源平台验证站点并提交 sitemap（https://shengzhaowei.me/sitemap.xml），这步需要用户账号，代码侧不做。
+首页描述里有「shane wei」和「@szw666888」，JSON-LD Person 的 `sameAs` 有 X 链接（`src/lib/site.js`、`src/lib/schema.js`）。百度收录还差用户自己去百度搜索资源平台验证站点并提交 sitemap（https://shengzhaowei.me/sitemap.xml），这步需要用户账号，代码侧不做。
 
 更新方式：用户给新截图后，改 `X_POSTS` 数组与账号数字日期；新帖子有确切链接再填 `url`。

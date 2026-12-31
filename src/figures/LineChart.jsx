@@ -58,6 +58,7 @@ function labelPlacements(indices, xPos, yPos, values, minGap, topLimit) {
  *
  * x: 数值（按数值间距）或字符串（等距类别）
  * series: [{ key, name, tone?, values, low?, high?, connect? }]
+ * xDigits: 横轴数字补零到几位；yUnit: 接在纵轴数值后面的单位，例如 '%'
  * connect[i] === false 时，不把第 i 点连到第 i+1 点（用来留出原文没有的档）。
  */
 export function LineChart({
@@ -69,14 +70,16 @@ export function LineChart({
   yMin,
   yMax,
   yTicks,
-  formatX = (value) => String(value),
-  formatY = (value) => String(value),
+  xDigits = 0,
+  yUnit = '',
   marker,
   pointLabels = false,
   endLabels = true,
   tableOpen = false,
   ariaLabel,
 }) {
+  const formatX = (value) => String(value).padStart(xDigits, '0');
+  const formatY = (value) => `${value}${yUnit}`;
   const plotRef = useRef(null);
   const tipRef = useRef(null);
   const liveId = useId();
@@ -212,11 +215,9 @@ export function LineChart({
         aria-orientation="horizontal"
         aria-describedby={liveId}
         onPointerMove={(event) => {
-          if (!width) return;
           move(nearest(event.clientX), false);
         }}
         onPointerDown={(event) => {
-          if (!width) return;
           move(nearest(event.clientX), true);
         }}
         onPointerLeave={(event) => {
@@ -226,7 +227,6 @@ export function LineChart({
         onBlur={() => setOpen(false)}
         onKeyDown={onKeyDown}
       >
-        {width > 0 ? (
           <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} aria-hidden="true" focusable="false">
             {ticks.map((tick) => (
               <g key={tick}>
@@ -359,9 +359,6 @@ export function LineChart({
               </g>
             ) : null}
           </svg>
-        ) : (
-          <div className="ed-chart-placeholder" />
-        )}
         {open ? (
           <div ref={tipRef} className="ed-fig-tip" aria-hidden="true" style={{ left: tipLeft, top: margin.top }}>
             <p className="ed-fig-tip-kicker">

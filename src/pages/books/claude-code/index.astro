@@ -1,0 +1,26 @@
+---
+import Reader from '../../../layouts/Reader.astro';
+import { ClaudeCodeBookHome } from '../../../books/ClaudeCodeBook';
+import { ALL_CHAPTERS } from '../../../books/claudeCodeBookData';
+import { EBOOK as page } from '../../../lib/pages';
+import { SITE, absolute } from '../../../lib/site';
+import { PERSON_ID, breadcrumb } from '../../../lib/schema';
+
+const schema = [
+  {
+    '@type': 'Book',
+    '@id': `${absolute(page.path)}#book`,
+    name: page.title,
+    description: page.description,
+    url: absolute(page.path),
+    inLanguage: SITE.lang,
+    bookFormat: 'https://schema.org/EBook',
+    author: { '@id': PERSON_ID },
+    hasPart: ALL_CHAPTERS.map((chapter) => ({ '@type': 'Chapter', name: chapter.title, url: absolute(`${page.path}/${chapter.id}`) })),
+  },
+  breadcrumb([page.title, page.path]),
+];
+---
+<Reader path={page.path} title={`${page.title}：12 章拆开终端 Agent | ${SITE.name}`} description={page.description} schema={schema}>
+  <ClaudeCodeBookHome />
+</Reader>
